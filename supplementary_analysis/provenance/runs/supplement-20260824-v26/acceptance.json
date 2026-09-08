@@ -13,21 +13,21 @@
       "checksum final artifacts and evaluate acceptance",
       "update CURRENT_RUN only on PASS"
     ],
-    "digest": "e1f3b52cfc529c46c4d862e3b8b612a61278a94f3fe69051fff367dcb00666a4",
-    "git_commit": "24e2877c88fe98975a946522de54708c0040b65d",
+    "digest": "997467f567393a1acca220100a085a19b3d3ae102cf5c17c6eef558d1a0eb6ac",
+    "git_commit": "9d9976b982ccbe996a6f8a654f0d9d97587f3d42",
     "inputs": {
       "canonical_publication/pipeline/src/organelle_pipeline/analysis.py": "539cd1780aaea88fb361bcaf72613b3be54826799a603b94094de6194c1d51ed",
       "canonical_publication/pipeline/src/organelle_pipeline/consensus.py": "3dc9acaae5c284a739bde0267163fab1fc74400b4575853d8a73c962f4bdc22e",
       "canonical_publication/pipeline/src/organelle_pipeline/haplotypes.py": "47ae60ab2255154b81293e8543e4a885cc576a6d38791214ed7c5308075d2fc7",
       "canonical_publication/pipeline/src/organelle_pipeline/ordination.py": "00020dbe696d617433803ba3e183bbb102dfb58b500dcf394834a40739cef056",
-      "canonical_publication/pipeline/src/organelle_pipeline/popgen.py": "4a9d3708f181fd77d211d04abe699a2801b7ac21f518c75a09a25f7033c44ba2",
+      "canonical_publication/pipeline/src/organelle_pipeline/popgen.py": "605f10ca3454b082709797c8293fb326f97b4d4b5f34e50190552b60fa3b84b2",
       "canonical_publication/pipeline/src/organelle_pipeline/variants.py": "81656213ebdd4e08201380d18bfdc71f0c61a62e314996558061df7ced3b9243",
       "supplementary_analysis/config/supplementary_config.v2.6.toml": "c9067a67b35b03070cf7aa874a6f0368e8834f4748c0ce034b891f3dbebfb2a8",
       "supplementary_analysis/pipeline/scripts/run_pipeline.py": "7eabddba7163128b535e5abd7497af15b05ddde7e81335bb403b9b6238db1758",
       "supplementary_analysis/pipeline/scripts/run_stage.py": "31d9bc5ac7db1bb5822a6a8ac76a728079a270ce4a3d6a3660d4db45d4fbe2d1",
       "supplementary_analysis/pipeline/src/dudleya_supplement/__init__.py": "41f7b69d55ff6cefcae56d0d8abf2cda8611f6d958608e8a072b18372beb71cd",
-      "supplementary_analysis/pipeline/src/dudleya_supplement/comparative.py": "f425da4fea172717460e77e62e40677699ceb9e3f43224a620c85260283e6169",
-      "supplementary_analysis/pipeline/src/dudleya_supplement/comparative_analysis.py": "3c8aef2e396d08f3be465869684d16c6d6b8f80d54f862f2348697099f507ced",
+      "supplementary_analysis/pipeline/src/dudleya_supplement/comparative.py": "54ee9719cf005585d769dd260e21a2d575dddb21fcef1b8ef414a6bcdbd68b2b",
+      "supplementary_analysis/pipeline/src/dudleya_supplement/comparative_analysis.py": "f5da0aeb8ee3c8a3001628e110da0459c827a01bff3b5f8c04b202bc4b078da7",
       "supplementary_analysis/pipeline/src/dudleya_supplement/configuration.py": "dfe1ebcc91ee308fd7a253a17bb4e47664ae79b48b6fcb0b38a7f3a5c24fed3c",
       "supplementary_analysis/pipeline/src/dudleya_supplement/documentation.py": "81a9724433ec850cd6e9771a22dcd675b0a48d471c184a620827f86c79d054b9",
       "supplementary_analysis/pipeline/src/dudleya_supplement/figures.py": "77e7ec45380f277696aea92edb074665a31a0ef670b2e07b52f94943ed439e7a",
@@ -47,18 +47,18 @@
       "supplementary_analysis/pipeline/src/dudleya_supplement/stages.py": "bdb86a42e882239ce1a87f43ac4b567716a2415edaa53d74a12e26188388a7dc",
       "supplementary_analysis/pipeline/src/dudleya_supplement/technical_sensitivity.py": "fe490190bbec48dd5aa07405b543a3f36b9560f9c58f0abd572233007844e387",
       "supplementary_analysis/pipeline/src/dudleya_supplement/workflow.py": "aa6978859891dc9993e097a84f24b5d0ff2280d4c4b5d5a08c8f508f32742701",
-      "supplementary_analysis/provenance/manifests/publication-20260817.canonical_filesystem_snapshot.json": "574bfe9807949286b402032357f6473d9fa62bb51b0fd260c9a64aab5cb60d90"
+      "supplementary_analysis/provenance/manifests/publication-20260817.canonical_filesystem_snapshot.json": "20642b7e4ed1fc359ea3449b3ac7e5f2e96807a217d92f49d1c74f6f9c08a2d6"
     },
     "stage": "acceptance",
     "upstream": {
-      "reports": "bab19c933919178d1501dacbe628d14a9c4f13dfc39f2c928d5ada599d218a4c"
+      "reports": "bc8d5d43b33102917ff392b6f2934df5804679d25872d156bcef6cb8ce57cbca"
     }
   },
   "outputs": {
     "supplementary_analysis/CURRENT_RUN": "02f01a40448a6a574e79193a6573a1707339ce73ba90dd8069db640db6937d3a",
-    "supplementary_analysis/provenance/manifests/supplement-20260824-v26.acceptance.sha256": "2f7962945ab733a90c391b5bea431a7995d7a81734f93af967acd6540a958720",
-    "supplementary_analysis/provenance/manifests/supplement-20260824-v26.final_artifacts.tsv": "1c480d1aa148ae6532367912ca210a61c57e7171ecd2474627482de1774f22fd",
-    "supplementary_analysis/provenance/runs/supplement-20260824-v26/ACCEPTANCE.json": "dd54a1086db49ed3007307d2002db4dedc52c98a43685eedcf5ee824bc598583"
+    "supplementary_analysis/provenance/manifests/supplement-20260824-v26.acceptance.sha256": "333fe0df018311d97768646b886fb2e889596a1c2f4c38f52dc9b5851ef9882a",
+    "supplementary_analysis/provenance/manifests/supplement-20260824-v26.final_artifacts.tsv": "ae69eeba24769236b8c46b82de2056b63a9c71e5c54292bae5f9f5da56652545",
+    "supplementary_analysis/provenance/runs/supplement-20260824-v26/ACCEPTANCE.json": "235704cde80b5f606ac78d8a20ef7c20caa2cebf522069ba6a922f87d31f1c50"
   },
   "stage": "acceptance",
   "status": "complete"

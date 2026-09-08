@@ -73,8 +73,8 @@ to the exact 43,182-base mitochondrial analysis mask resolved
 replace the primary result and cannot trigger NeighborNet.
 
 The cp–mt comparison is unrooted. After contracting branches lacking joint SH-aLRT≥80 and
-UFBoot≥95 support, normalized RF was 64/96 =
-0.6667 on 229 mitochondrial unique-sequence representatives.
+UFBoot≥95 support, normalized RF was 65/97 =
+0.6701 on 229 mitochondrial unique-sequence representatives.
 The tanglegram restores/displays all 271 shared samples, including 42 annotated zero-length
 identical-tip memberships.
 

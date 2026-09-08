@@ -42,16 +42,16 @@
     "type": "directory"
   },
   ".pytest_cache/v/cache/lastfailed": {
-    "mtime_ns": 1787233062847970391,
+    "mtime_ns": 1787806102931187616,
     "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
     "size": 2,
     "target": null,
     "type": "file"
   },
   ".pytest_cache/v/cache/nodeids": {
-    "mtime_ns": 1787554199472748620,
-    "sha256": "5b994d5f88f8fb27c9efd139c1cbfbf4e8238bbe269ca7d1235314a813c2f484",
-    "size": 13016,
+    "mtime_ns": 1787809105256786283,
+    "sha256": "4ff71532bd9351198a18f61e0b98ae350abc891585b0d12447416e8c9d1bbc57",
+    "size": 15048,
     "target": null,
     "type": "file"
   },
@@ -70,7 +70,7 @@
     "type": "file"
   },
   ".ruff_cache/0.15.20": {
-    "mtime_ns": 1787554199804585756,
+    "mtime_ns": 1787809098516873475,
     "sha256": null,
     "size": 4096,
     "target": null,
@@ -84,9 +84,9 @@
     "type": "file"
   },
   ".ruff_cache/0.15.20/13768306177819317778": {
-    "mtime_ns": 1787554199803122998,
-    "sha256": "8229da1e383fa3d75715b21240049038951d7f5be8fb05c9141b39b47d0a2c61",
-    "size": 936,
+    "mtime_ns": 1787809098515171838,
+    "sha256": "f43949a7b71534ecac9b47c0554f191a9e2765113a353ee27a78baac05bb2f61",
+    "size": 976,
     "target": null,
     "type": "file"
   },
@@ -98,9 +98,9 @@
     "type": "file"
   },
   ".ruff_cache/0.15.20/2003233485441547554": {
-    "mtime_ns": 1787554199803122998,
-    "sha256": "e09a9daa2202575e5010f632d0af27aca301a682850518edf37eb01e7d13e85c",
-    "size": 875,
+    "mtime_ns": 1787809098515171838,
+    "sha256": "a5c8a22997f49134a7866d85d457f2983a8580c63822bd3429d528e3c05cc6d6",
+    "size": 913,
     "target": null,
     "type": "file"
   },
@@ -119,9 +119,9 @@
     "type": "file"
   },
   ".ruff_cache/0.15.20/9751967488896098613": {
-    "mtime_ns": 1787554199803122998,
-    "sha256": "aef6d5dd0aef587227d1c17ffb974d0b33e60ddd3d1a0e8aa2e22bd523fc14a9",
-    "size": 833,
+    "mtime_ns": 1787809098515171838,
+    "sha256": "e1ff40e0819fff31a3043e7d9a81640718caeb0533ad643a68d46d3b9c6f25b7",
+    "size": 866,
     "target": null,
     "type": "file"
   },
@@ -132,17 +132,24 @@
     "target": null,
     "type": "file"
   },
+  "CURRENT_PACKAGE": {
+    "mtime_ns": 1787811692983059286,
+    "sha256": "98d49fccd818f8ee40b640fb9dbb2f91adccfe34e2e83b191a8ce4e41c5faefb",
+    "size": 43,
+    "target": null,
+    "type": "file"
+  },
   "CURRENT_RUN": {
-    "mtime_ns": 1787288090240313347,
+    "mtime_ns": 1787806406757844547,
     "sha256": "fee7579b8c679f1b729b35a1cdd3c9d0dc91dbf3e45f6143eb9b94c8525509d4",
     "size": 26,
     "target": null,
     "type": "file"
   },
   "README.md": {
-    "mtime_ns": 1787288090240313347,
-    "sha256": "29ac14cffb0afea37aff0000762db04e11963ddec7037a989643c451e19df010",
-    "size": 2841,
+    "mtime_ns": 1787811692983099711,
+    "sha256": "9f56fefef7bd7d6edb9c2159288056711d451e1c78260a6a424a5adb3ed32fc0",
+    "size": 4365,
     "target": null,
     "type": "file"
   },
@@ -259,14 +266,21 @@
     "type": "file"
   },
   "pipeline": {
-    "mtime_ns": 1787288090245313272,
+    "mtime_ns": 1787811692983099711,
     "sha256": null,
     "size": 4096,
     "target": null,
     "type": "directory"
   },
+  "pipeline/ci_environment.yml": {
+    "mtime_ns": 1787811692983124097,
+    "sha256": "2b5071e7c7e49c1430cacbb4c69ed92af1b5a417ad41611dc61a7d54c61c1ea3",
+    "size": 250,
+    "target": null,
+    "type": "file"
+  },
   "pipeline/scripts": {
-    "mtime_ns": 1787288090242313317,
+    "mtime_ns": 1787811692983149695,
     "sha256": null,
     "size": 4096,
     "target": null,
@@ -566,6 +580,13 @@
     "target": null,
     "type": "file"
   },
+  "pipeline/scripts/attest_publication_package.py": {
+    "mtime_ns": 1787811692983149695,
+    "sha256": "48e14858de073b4eb1086cf324f27a5e200134bd3fefe084f891275bf11b263b",
+    "size": 1473,
+    "target": null,
+    "type": "file"
+  },
   "pipeline/scripts/build_consensus.py": {
     "mtime_ns": 1787288090241313332,
     "sha256": "1d07674aa3bae9384ebb38a9c4c50fd18df58cdb47269d21b1c908edb212c082",
@@ -574,9 +595,9 @@
     "type": "file"
   },
   "pipeline/scripts/build_reports.py": {
-    "mtime_ns": 1787288090241313332,
-    "sha256": "40c973d25e216c7098fbb3673083ddd2bf4ff683e008b11ea85a927405683614",
-    "size": 48964,
+    "mtime_ns": 1787808706742295795,
+    "sha256": "ea1cfae329f68bfb2f9194127d75fe2a92d87ffc7b0ad6b27f00d269b5d9f144",
+    "size": 52357,
     "target": null,
     "type": "file"
   },
@@ -651,9 +672,9 @@
     "type": "file"
   },
   "pipeline/scripts/render_figures.py": {
-    "mtime_ns": 1787288090242313317,
-    "sha256": "94afcb9a06c74cc291ab4ee765e829fdf13e9d87de8b935356d9c6bd6d5ef59d",
-    "size": 33805,
+    "mtime_ns": 1787811692983278536,
+    "sha256": "844233036d1588b1f4c9bd3682830b7824e8d9d0ca8d51e23fc46347b6ed5fda",
+    "size": 37135,
     "target": null,
     "type": "file"
   },
@@ -679,9 +700,9 @@
     "type": "file"
   },
   "pipeline/scripts/run_pipeline.py": {
-    "mtime_ns": 1787288090242313317,
-    "sha256": "247f14178c17511439e3ad0810abb582ba545ffe0c2c5edad6a5db1a4bb2961c",
-    "size": 8627,
+    "mtime_ns": 1787805909124990237,
+    "sha256": "1101af501a6c62661033fc822aa2ea9888c0755d84ddf1a721a6295ed19ca33e",
+    "size": 8874,
     "target": null,
     "type": "file"
   },
@@ -689,6 +710,13 @@
     "mtime_ns": 1787288090242313317,
     "sha256": "5f411c667bfacdbaf3ed3ee8bb7f1702bf802f1bb036fec197276a10f8a1405d",
     "size": 20960,
+    "target": null,
+    "type": "file"
+  },
+  "pipeline/scripts/sample_distances.py": {
+    "mtime_ns": 1787805909089993217,
+    "sha256": "cffd4243c018aa522d9dad5d5eab5e1a4a6a3c9e1d6785b902234efd74ee9f75",
+    "size": 8088,
     "target": null,
     "type": "file"
   },
@@ -714,7 +742,7 @@
     "type": "directory"
   },
   "pipeline/src/organelle_pipeline": {
-    "mtime_ns": 1787288090244313286,
+    "mtime_ns": 1787811692983337456,
     "sha256": null,
     "size": 4096,
     "target": null,
@@ -728,7 +756,7 @@
     "type": "file"
   },
   "pipeline/src/organelle_pipeline/__pycache__": {
-    "mtime_ns": 1787288303636351887,
+    "mtime_ns": 1788840052524857273,
     "sha256": null,
     "size": 4096,
     "target": null,
@@ -742,9 +770,9 @@
     "type": "file"
   },
   "pipeline/src/organelle_pipeline/__pycache__/__init__.cpython-314.pyc": {
-    "mtime_ns": 1787039130551198500,
-    "sha256": "ba1326f147ace9a43365ef66ae81d5099beed7db17d3b3cb14c42e4de0ac1b6b",
-    "size": 272,
+    "mtime_ns": 1787806143393600932,
+    "sha256": "d8550b3cc7930e4609f2c99d23bdc49bf977653c1cae55600c8c60586064b728",
+    "size": 319,
     "target": null,
     "type": "file"
   },
@@ -770,8 +798,8 @@
     "type": "file"
   },
   "pipeline/src/organelle_pipeline/__pycache__/analysis.cpython-314.pyc": {
-    "mtime_ns": 1787218353967307315,
-    "sha256": "729c3804b67fb9241fdd23d50ca9facc366652deb8feee538b594dad50afdcfd",
+    "mtime_ns": 1788840052521307732,
+    "sha256": "1349cbf0b5422c34ce64b8770c2a3631f8be789cb4ee85f9afbd14df113ec74f",
     "size": 8120,
     "target": null,
     "type": "file"
@@ -812,8 +840,8 @@
     "type": "file"
   },
   "pipeline/src/organelle_pipeline/__pycache__/configuration.cpython-314.pyc": {
-    "mtime_ns": 1787039245093989910,
-    "sha256": "0ed08ad86a8b425a476b1652dd9abbdce0ebbdbf6ab1132d218195fb4e1bdd8f",
+    "mtime_ns": 1787806326042883974,
+    "sha256": "9e3dd74fe5c3faaa46dcbdfda959a5558183b6f75ff8ba41b421bec83d964a21",
     "size": 4586,
     "target": null,
     "type": "file"
@@ -826,8 +854,8 @@
     "type": "file"
   },
   "pipeline/src/organelle_pipeline/__pycache__/consensus.cpython-314.pyc": {
-    "mtime_ns": 1787216433744270930,
-    "sha256": "83a74f250c8c583a4549cc48eda9cdc0f1468d1640777ce8956545e8908b42c8",
+    "mtime_ns": 1788840052522961790,
+    "sha256": "3ba8334dcb63201620ec08b477aaf819fbcc075e93722f2e2e57aa2c02c79235",
     "size": 7401,
     "target": null,
     "type": "file"
@@ -846,6 +874,20 @@
     "target": null,
     "type": "file"
   },
+  "pipeline/src/organelle_pipeline/__pycache__/distances.cpython-313.pyc": {
+    "mtime_ns": 1787806131502257826,
+    "sha256": "90704f42b7b4b04f92de354c72797c90b31f7f5f43624e03117526ea524074b0",
+    "size": 7745,
+    "target": null,
+    "type": "file"
+  },
+  "pipeline/src/organelle_pipeline/__pycache__/distances.cpython-314.pyc": {
+    "mtime_ns": 1787806326044939024,
+    "sha256": "e96eb27ac5d31e821f7263b1d35f1698a263fd377e28817a2864f46ff6ccd57f",
+    "size": 8944,
+    "target": null,
+    "type": "file"
+  },
   "pipeline/src/organelle_pipeline/__pycache__/figures.cpython-313.pyc": {
     "mtime_ns": 1787288303525598330,
     "sha256": "1471a5f6ae52947b897f27405073bbcb4e716ea0517039d139e92bc13c1844ad",
@@ -854,8 +896,8 @@
     "type": "file"
   },
   "pipeline/src/organelle_pipeline/__pycache__/figures.cpython-314.pyc": {
-    "mtime_ns": 1787227274901711163,
-    "sha256": "96084911cd9f3b2192d984658d80e432ad1e186101b09fb86fb4f6a8a14816a2",
+    "mtime_ns": 1787806181910976538,
+    "sha256": "0028a253ce499e1d3abdf12a36c29d518f7b6ba19ca139875c7d7edf7bcdab60",
     "size": 11756,
     "target": null,
     "type": "file"
@@ -868,22 +910,22 @@
     "type": "file"
   },
   "pipeline/src/organelle_pipeline/__pycache__/haplotypes.cpython-314.pyc": {
-    "mtime_ns": 1787039130539939042,
-    "sha256": "c6fdf0700481b8fe213d02639b136d0d19f712d58e81b522d89281cf81c03896",
-    "size": 3903,
+    "mtime_ns": 1788840052523764449,
+    "sha256": "8d2587b47e663e10e98f44a3bc4c099b68d3e4d609b203d38bef2fd56fb0e18c",
+    "size": 3950,
     "target": null,
     "type": "file"
   },
   "pipeline/src/organelle_pipeline/__pycache__/inventory.cpython-313.pyc": {
-    "mtime_ns": 1787288303581080120,
-    "sha256": "f4f77a1a82a7fa0c1598fc256f51934df7678d52535a98a2593bdab6c23b9ab2",
-    "size": 7872,
+    "mtime_ns": 1787808722521739469,
+    "sha256": "969b06de46c91f1fa1f20f25f83c77183f042522055b21a6ff337e6aabbacb33",
+    "size": 9566,
     "target": null,
     "type": "file"
   },
   "pipeline/src/organelle_pipeline/__pycache__/inventory.cpython-314.pyc": {
-    "mtime_ns": 1787204759579918627,
-    "sha256": "b503128405bf7650b58c12ef392fcc263e839f9e0631eb7f01e9aa80a9bf8d18",
+    "mtime_ns": 1787806326046376812,
+    "sha256": "185211a5bd0b1253ab615e7b35e2fcf7d56acd1863827b48a77768528ff41c73",
     "size": 8810,
     "target": null,
     "type": "file"
@@ -924,9 +966,9 @@
     "type": "file"
   },
   "pipeline/src/organelle_pipeline/__pycache__/ordination.cpython-314.pyc": {
-    "mtime_ns": 1787039130526523508,
-    "sha256": "4fb13c559e159a1d355be9a42ebb3e61f32bf11b64b0533ccecc91099c9d9ce0",
-    "size": 1961,
+    "mtime_ns": 1788840052064987366,
+    "sha256": "e91d4bfd4e5d66e26d9f70d7b51b66b4653d93c6e101e4a78a2ef69364557328",
+    "size": 2008,
     "target": null,
     "type": "file"
   },
@@ -938,23 +980,23 @@
     "type": "file"
   },
   "pipeline/src/organelle_pipeline/__pycache__/paths.cpython-314.pyc": {
-    "mtime_ns": 1787039130550506028,
-    "sha256": "bb8017fe8dc4142888d48a5abc75157335b45f133d5bab44093d15391d109d4f",
-    "size": 3048,
+    "mtime_ns": 1787806143394071448,
+    "sha256": "d31b07117473b176f7c76574c7092ebe11489cc5e4273c8aeaf4c1f7cb03b12c",
+    "size": 3095,
     "target": null,
     "type": "file"
   },
   "pipeline/src/organelle_pipeline/__pycache__/popgen.cpython-313.pyc": {
-    "mtime_ns": 1787288303602198451,
-    "sha256": "36221fc2360459bc1ae02ba99e7ce7ef8df02e4eb2b5a59bd7029e420df9b955",
-    "size": 14217,
+    "mtime_ns": 1787805914679212618,
+    "sha256": "0edc5ccedccb3cddb756ef4c2edb28b66f2e34c89c65e87217d4c34b5e8ccbd7",
+    "size": 17604,
     "target": null,
     "type": "file"
   },
   "pipeline/src/organelle_pipeline/__pycache__/popgen.cpython-314.pyc": {
-    "mtime_ns": 1787211582854947412,
-    "sha256": "9253fbc5fb919141211e2f0d9fc0671ce585f5d083b1c6d9e3410b28303a4490",
-    "size": 16090,
+    "mtime_ns": 1788840052096079881,
+    "sha256": "c57695970a982b350ef7c7b11e46484d0520dfb8a84c535a4651abb59b28634d",
+    "size": 20087,
     "target": null,
     "type": "file"
   },
@@ -966,9 +1008,16 @@
     "type": "file"
   },
   "pipeline/src/organelle_pipeline/__pycache__/provenance.cpython-314.pyc": {
-    "mtime_ns": 1787231604813060189,
-    "sha256": "a2abc42fba79ab5774bb78098d57f4c7e7955b87152a46a297955dc2d55368ed",
+    "mtime_ns": 1787806143454395454,
+    "sha256": "b419e8b3e231b72b84bf75df7c23d6aea21fac9dc9c629391de5a44c8d5ec1ad",
     "size": 16506,
+    "target": null,
+    "type": "file"
+  },
+  "pipeline/src/organelle_pipeline/__pycache__/publication_package.cpython-313.pyc": {
+    "mtime_ns": 1787811693025587997,
+    "sha256": "be321a248fb72ff2bb55f04b001c8ced344054f0efe2487d4b6e5de4ffb72574",
+    "size": 24703,
     "target": null,
     "type": "file"
   },
@@ -1008,9 +1057,9 @@
     "type": "file"
   },
   "pipeline/src/organelle_pipeline/__pycache__/references.cpython-314.pyc": {
-    "mtime_ns": 1787039130548935305,
-    "sha256": "8348a2849e021a2382168e5d0605410c361909b489471e27afb03b9f9f678809",
-    "size": 4860,
+    "mtime_ns": 1787806143468586335,
+    "sha256": "b07281365f502f64d4191e48db6d6e16c07740586fc4338fddf13b35fb8cc4be",
+    "size": 4907,
     "target": null,
     "type": "file"
   },
@@ -1036,8 +1085,8 @@
     "type": "file"
   },
   "pipeline/src/organelle_pipeline/__pycache__/variants.cpython-314.pyc": {
-    "mtime_ns": 1787214006170619876,
-    "sha256": "0984423baf1276fd18a851ea556f7e7a7ea73680a37d255913a5edbba04411a7",
+    "mtime_ns": 1788840052524815296,
+    "sha256": "644032d99ef2ff9f5d499b6681a27c754e525ef8095fb450e5cf4887411a0e9a",
     "size": 7902,
     "target": null,
     "type": "file"
@@ -1091,6 +1140,13 @@
     "target": null,
     "type": "file"
   },
+  "pipeline/src/organelle_pipeline/distances.py": {
+    "mtime_ns": 1787806126323698750,
+    "sha256": "fbcdb5d4255bec62d780dee150c86d4ad042fb9b8d22d5c934595707d395144b",
+    "size": 4704,
+    "target": null,
+    "type": "file"
+  },
   "pipeline/src/organelle_pipeline/figures.py": {
     "mtime_ns": 1787288090243313302,
     "sha256": "78c9cd3a89c75c3f177c7daa239842c24e975dd975b1605ac42407f00dff9da4",
@@ -1106,9 +1162,9 @@
     "type": "file"
   },
   "pipeline/src/organelle_pipeline/inventory.py": {
-    "mtime_ns": 1787288090243313302,
-    "sha256": "45d736838e7a5522e037ef8886e36a2e4e0eefc86d69ad1fac2fa6779d7c0ef8",
-    "size": 5625,
+    "mtime_ns": 1787808706742295795,
+    "sha256": "e113a9446a019594c7567c36873872656364e70300ec5075df9174c0077d1eaa",
+    "size": 6944,
     "target": null,
     "type": "file"
   },
@@ -1141,9 +1197,9 @@
     "type": "file"
   },
   "pipeline/src/organelle_pipeline/popgen.py": {
-    "mtime_ns": 1787288090244313286,
-    "sha256": "4a9d3708f181fd77d211d04abe699a2801b7ac21f518c75a09a25f7033c44ba2",
-    "size": 8897,
+    "mtime_ns": 1787811692983337456,
+    "sha256": "605f10ca3454b082709797c8293fb326f97b4d4b5f34e50190552b60fa3b84b2",
+    "size": 10829,
     "target": null,
     "type": "file"
   },
@@ -1151,6 +1207,13 @@
     "mtime_ns": 1787288090244313286,
     "sha256": "e7ae15f9f341a644b7690501600fe3be9f509f37d4f326e61fda2e46f60ea250",
     "size": 9223,
+    "target": null,
+    "type": "file"
+  },
+  "pipeline/src/organelle_pipeline/publication_package.py": {
+    "mtime_ns": 1787811692983391226,
+    "sha256": "7afc1f1da2f162598c5bbc6b337949f1baf6567c72508ed281d6619b8d4b8854",
+    "size": 18872,
     "target": null,
     "type": "file"
   },
@@ -1190,14 +1253,14 @@
     "type": "file"
   },
   "pipeline/tests": {
-    "mtime_ns": 1787288090245313272,
+    "mtime_ns": 1787811692983547979,
     "sha256": null,
     "size": 4096,
     "target": null,
     "type": "directory"
   },
   "pipeline/tests/__pycache__": {
-    "mtime_ns": 1787288303635947512,
+    "mtime_ns": 1787808722547924709,
     "sha256": null,
     "size": 4096,
     "target": null,
@@ -1329,10 +1392,17 @@
     "target": null,
     "type": "file"
   },
+  "pipeline/tests/__pycache__/test_distances.cpython-313-pytest-8.4.2.pyc": {
+    "mtime_ns": 1787806024338212032,
+    "sha256": "c5afb5cabdbff249721e7438108d263aeceab1a175a57a7e1a6279681362e014",
+    "size": 23467,
+    "target": null,
+    "type": "file"
+  },
   "pipeline/tests/__pycache__/test_figures.cpython-313-pytest-8.4.2.pyc": {
-    "mtime_ns": 1787288303508122542,
-    "sha256": "b0cf557fddab92451530e36fd1f0ecf5662af35ec4be9b796d0b6b7bd8c8cd05",
-    "size": 40049,
+    "mtime_ns": 1787805938560548697,
+    "sha256": "f965345381e13d722ba50dcf65b8e644faad6579319943a5e29d558b69da0963",
+    "size": 40863,
     "target": null,
     "type": "file"
   },
@@ -1372,9 +1442,9 @@
     "type": "file"
   },
   "pipeline/tests/__pycache__/test_inventory.cpython-313-pytest-8.4.2.pyc": {
-    "mtime_ns": 1787288303580357490,
-    "sha256": "b1a27d30f13277205b6ed0fa4bebd7ac8117108204667393e7d8d2b8e08e1167",
-    "size": 20356,
+    "mtime_ns": 1787808722520806385,
+    "sha256": "3cea851377602cba0f4e6dfce773ee090df5b1a8564015b2a1ca22faf2dcd27f",
+    "size": 23196,
     "target": null,
     "type": "file"
   },
@@ -1393,9 +1463,9 @@
     "type": "file"
   },
   "pipeline/tests/__pycache__/test_layout.cpython-313-pytest-8.4.2.pyc": {
-    "mtime_ns": 1787288303588190199,
-    "sha256": "0ffa2bbe35ee75892cdf05cec6b6489b9d14460eb4a4c98bdfaba5d11eb989a3",
-    "size": 22261,
+    "mtime_ns": 1787808722527720474,
+    "sha256": "b7ffcc6f7771cec3fbe741be22550b4c57d06be551240c373bfa38c612a639a0",
+    "size": 23400,
     "target": null,
     "type": "file"
   },
@@ -1596,9 +1666,9 @@
     "type": "file"
   },
   "pipeline/tests/__pycache__/test_workflow_commands.cpython-313-pytest-8.4.2.pyc": {
-    "mtime_ns": 1787288303635911895,
-    "sha256": "c9c539e288b128119f85b763a8f53e9434cb318df7a4f1573a74ee1701bc05a4",
-    "size": 22611,
+    "mtime_ns": 1787808722547882471,
+    "sha256": "9fd3ea9645565e1792117be65f56106f7f91a7875d2c16c3e5c173b1fb4e89c2",
+    "size": 30066,
     "target": null,
     "type": "file"
   },
@@ -1672,10 +1742,17 @@
     "target": null,
     "type": "file"
   },
+  "pipeline/tests/test_distances.py": {
+    "mtime_ns": 1787811692983444606,
+    "sha256": "19efc38df62aaab6c5ce22a34674f92a3dd2717036fc615d650e5f2ac6112c22",
+    "size": 7266,
+    "target": null,
+    "type": "file"
+  },
   "pipeline/tests/test_figures.py": {
-    "mtime_ns": 1787288090244313286,
-    "sha256": "962603adfca8dcc9ce9889042578ca76de96871ac70272a4f12491ba15807e4f",
-    "size": 13809,
+    "mtime_ns": 1787811692983506181,
+    "sha256": "e490afa9b1ce553730fb786cea53e09568080db7bbd47e30d8bbd5bcce18753b",
+    "size": 14834,
     "target": null,
     "type": "file"
   },
@@ -1687,16 +1764,16 @@
     "type": "file"
   },
   "pipeline/tests/test_inventory.py": {
-    "mtime_ns": 1787288090244313286,
-    "sha256": "73d1e2150c0a1a6fa519f33180aa269f424c37798bf6c8d0461e4e2ef5151248",
-    "size": 4555,
+    "mtime_ns": 1787808706742295795,
+    "sha256": "879a6df30c05a42ab49f6625b063916c2ae4a6adca44b7890f915fd0fab9127a",
+    "size": 6805,
     "target": null,
     "type": "file"
   },
   "pipeline/tests/test_layout.py": {
-    "mtime_ns": 1787288090245313272,
-    "sha256": "cecffdd474294e760df4886f12e317a5b8e814fc8a1174128e027f84ec40b892",
-    "size": 5460,
+    "mtime_ns": 1787811692983547979,
+    "sha256": "5658e078d87f436b5e56cb0f9cc9df0d2c7397051c15263d2b9ce7276c4de75f",
+    "size": 5025,
     "target": null,
     "type": "file"
   },
@@ -1725,6 +1802,13 @@
     "mtime_ns": 1787288090245313272,
     "sha256": "1fcbb11d50330e48677b43f27ba3ca336a713a0c0cd7c80226d5dad3b5f0da6e",
     "size": 9475,
+    "target": null,
+    "type": "file"
+  },
+  "pipeline/tests/test_publication_package.py": {
+    "mtime_ns": 1787811692983589687,
+    "sha256": "ceef214cc9f1b3e1908922ebea8a7d8d5c1885f49a107dece62e87d48f996db0",
+    "size": 11276,
     "target": null,
     "type": "file"
   },
@@ -1764,9 +1848,9 @@
     "type": "file"
   },
   "pipeline/tests/test_workflow_commands.py": {
-    "mtime_ns": 1787288090245313272,
-    "sha256": "2fd7d840e6bfb15053399b1fc77d1e9ecd2ac2252a1eea741903a94d8c10f81a",
-    "size": 4559,
+    "mtime_ns": 1787808706742295795,
+    "sha256": "9be21bf90b67a7f11765bb5e743e1926e1a93d57dbddb8d06b3c7c9f1108c1ad",
+    "size": 5776,
     "target": null,
     "type": "file"
   },
@@ -1778,9 +1862,9 @@
     "type": "directory"
   },
   "pipeline/workflow/README.md": {
-    "mtime_ns": 1787288090245313272,
-    "sha256": "8023622bdeb8435b7a2f5a43abf0e0be8bd8427e32d44a4154a7b39269101a68",
-    "size": 2044,
+    "mtime_ns": 1787806093909619193,
+    "sha256": "d806301d55758cee92e292a93eca09aaa1c3dbf6edcae415fb8e8f0a72b8abe6",
+    "size": 2159,
     "target": null,
     "type": "file"
   },
@@ -1813,14 +1897,42 @@
     "type": "file"
   },
   "provenance": {
-    "mtime_ns": 1787288090249313211,
+    "mtime_ns": 1787811692983947727,
     "sha256": null,
     "size": 4096,
     "target": null,
     "type": "directory"
   },
+  "provenance/archive": {
+    "mtime_ns": 1787811692983589687,
+    "sha256": null,
+    "size": 4096,
+    "target": null,
+    "type": "directory"
+  },
+  "provenance/archive/2026-08-17_pre_remediation": {
+    "mtime_ns": 1787808706743264635,
+    "sha256": null,
+    "size": 4096,
+    "target": null,
+    "type": "directory"
+  },
+  "provenance/archive/2026-08-17_pre_remediation/manifest.tsv": {
+    "mtime_ns": 1787808706745295744,
+    "sha256": "7d7d0eb52daaf27c0d12f0608d37b064e15c8161fc5d79b86cd19a828a7ef047",
+    "size": 2238567,
+    "target": null,
+    "type": "file"
+  },
+  "provenance/archive/README.md": {
+    "mtime_ns": 1787811692983627458,
+    "sha256": "92fd97cc2ccd0f0a612fc54b9a1133ba7bd9fb69fc54cf5a7b6bebfc9f3b0381",
+    "size": 1492,
+    "target": null,
+    "type": "file"
+  },
   "provenance/invalidation": {
-    "mtime_ns": 1787288090246458464,
+    "mtime_ns": 1787806390230526403,
     "sha256": null,
     "size": 4096,
     "target": null,
@@ -1834,23 +1946,37 @@
     "type": "file"
   },
   "provenance/invalidation/publication-20260817.legacy_artifact_invalidation.tsv": {
-    "mtime_ns": 1787288090249313211,
+    "mtime_ns": 1787806390250475593,
     "sha256": "0a57f6904519b81208adfd8f164a3ef106b8e6c6cfa08045804ed6e4b093289f",
     "size": 2775537,
     "target": null,
     "type": "file"
   },
   "provenance/manifests": {
-    "mtime_ns": 1787288090249950288,
+    "mtime_ns": 1787811692983649800,
     "sha256": null,
     "size": 4096,
     "target": null,
     "type": "directory"
   },
+  "provenance/manifests/publication-20260817-package-20260826.acceptance.sha256": {
+    "mtime_ns": 1787811692983649800,
+    "sha256": "a052c51d871cdb1373db478ba952bfac3d48bcd788865268fc33b997c0b68bbf",
+    "size": 433,
+    "target": null,
+    "type": "file"
+  },
+  "provenance/manifests/publication-20260817-package-20260826.final_artifacts.tsv": {
+    "mtime_ns": 1787811692983947727,
+    "sha256": "e9fe0344f300f52257a4028a1b4c6748af5cf336cc28fa309db7e89a269ae861",
+    "size": 145410,
+    "target": null,
+    "type": "file"
+  },
   "provenance/manifests/publication-20260817.final_artifacts.tsv": {
-    "mtime_ns": 1787288090249313211,
-    "sha256": "686bf09db2c24e8db72dd2a1fdce74f7f30094933bf030b11127dfed5ba035a7",
-    "size": 134420,
+    "mtime_ns": 1787806406916925838,
+    "sha256": "0817889739b03b9b33c4fe3aa41baf95d6d6b20b2a2a2daf314a7dbf952890f8",
+    "size": 138186,
     "target": null,
     "type": "file"
   },
@@ -1868,6 +1994,27 @@
     "target": null,
     "type": "file"
   },
+  "provenance/packages": {
+    "mtime_ns": 1787811692983974236,
+    "sha256": null,
+    "size": 4096,
+    "target": null,
+    "type": "directory"
+  },
+  "provenance/packages/publication-20260817-package-20260826": {
+    "mtime_ns": 1787811692983974236,
+    "sha256": null,
+    "size": 4096,
+    "target": null,
+    "type": "directory"
+  },
+  "provenance/packages/publication-20260817-package-20260826/ACCEPTANCE.json": {
+    "mtime_ns": 1787811692983974236,
+    "sha256": "dabd1e6736c856750b20c47a0e37b162332cf43afbdfa86e3ebd5d145ea0060e",
+    "size": 1444,
+    "target": null,
+    "type": "file"
+  },
   "provenance/runs": {
     "mtime_ns": 1787035585290854237,
     "sha256": null,
@@ -1876,14 +2023,14 @@
     "type": "directory"
   },
   "provenance/runs/publication-20260817": {
-    "mtime_ns": 1787288090266616210,
+    "mtime_ns": 1787806407058920798,
     "sha256": null,
     "size": 4096,
     "target": null,
     "type": "directory"
   },
   "provenance/runs/publication-20260817/ACCEPTANCE.json": {
-    "mtime_ns": 1787288090250313196,
+    "mtime_ns": 1787806406757753719,
     "sha256": "585f72eef82130f5709aed9a850367c76dd8035945a18ddc5d86e3ab1c3c4fda",
     "size": 625,
     "target": null,
@@ -1931,10 +2078,31 @@
     "target": null,
     "type": "file"
   },
+  "provenance/runs/publication-20260817/distances": {
+    "mtime_ns": 1787806147272515128,
+    "sha256": null,
+    "size": 4096,
+    "target": null,
+    "type": "directory"
+  },
+  "provenance/runs/publication-20260817/distances/chloroplast.json": {
+    "mtime_ns": 1787806145003532001,
+    "sha256": "936b261af1dc290979002eef282761203386520c2f0b035db0dd4c576a1dfdca",
+    "size": 2495,
+    "target": null,
+    "type": "file"
+  },
+  "provenance/runs/publication-20260817/distances/mitochondria.json": {
+    "mtime_ns": 1787806147273560799,
+    "sha256": "7560091ab3e2c2cc1f8fe3713d654aecfb651cb94cacbe24281108437d0e8638",
+    "size": 2498,
+    "target": null,
+    "type": "file"
+  },
   "provenance/runs/publication-20260817/figures.json": {
-    "mtime_ns": 1787288090251238772,
-    "sha256": "80a7ec33932907b14f00026693511bd3069f7659eeb7286d2d822f13e1970e5f",
-    "size": 19040,
+    "mtime_ns": 1787806314542668275,
+    "sha256": "bf34466d388045ed8b345e43f9f049a67334339c92637519497c73965a3aec13",
+    "size": 21223,
     "target": null,
     "type": "file"
   },
@@ -7721,9 +7889,9 @@
     "type": "file"
   },
   "provenance/runs/publication-20260817/reports.json": {
-    "mtime_ns": 1787288090266312955,
-    "sha256": "cb1e9aff104f49a7e50d6bad9202e8b0eefd50a539fa76588e40855f2aa65896",
-    "size": 102670,
+    "mtime_ns": 1787806407060619686,
+    "sha256": "e1c6db0b572487fde9cfc41e938a61d5fff338e9f1e6b4b17e22962f40888291",
+    "size": 103310,
     "target": null,
     "type": "file"
   },
@@ -8197,7 +8365,7 @@
     "type": "directory"
   },
   "reports/figures": {
-    "mtime_ns": 1787288090272514103,
+    "mtime_ns": 1787806314537472418,
     "sha256": null,
     "size": 4096,
     "target": null,
@@ -8211,273 +8379,315 @@
     "type": "file"
   },
   "reports/figures/publication-20260817": {
-    "mtime_ns": 1787288090291312578,
+    "mtime_ns": 1787806314533472584,
     "sha256": null,
     "size": 4096,
     "target": null,
     "type": "directory"
   },
   "reports/figures/publication-20260817/chloroplast.haplotype_network.pdf": {
-    "mtime_ns": 1787288090272514103,
+    "mtime_ns": 1787806185349472759,
     "sha256": "6a0f1654b0c26feb199efc3c5f88d8bbc3ae3dcf13ed128031a071f41f4274f4",
     "size": 45330,
     "target": null,
     "type": "file"
   },
   "reports/figures/publication-20260817/chloroplast.haplotype_network.png": {
-    "mtime_ns": 1787288090273312849,
+    "mtime_ns": 1787806185080486705,
     "sha256": "80efe952db4fa608685548378f208f8e5e382559baaef1da43f8006382b7fdaf",
     "size": 182887,
     "target": null,
     "type": "file"
   },
   "reports/figures/publication-20260817/chloroplast.haplotype_network.svg": {
-    "mtime_ns": 1787288090273312849,
+    "mtime_ns": 1787806185605459486,
     "sha256": "b32f67d0fac22573fc44bc9220da62a673f69f4d86d32966fe0d35751fd1a010",
     "size": 177171,
     "target": null,
     "type": "file"
   },
+  "reports/figures/publication-20260817/chloroplast.pairwise_differences.pdf": {
+    "mtime_ns": 1787806306879792054,
+    "sha256": "79662d0e6f6e86c96b9348305fa955e196b41a12e6c0e731ba4931dd15d3244e",
+    "size": 106742,
+    "target": null,
+    "type": "file"
+  },
+  "reports/figures/publication-20260817/chloroplast.pairwise_differences.png": {
+    "mtime_ns": 1787806306677713686,
+    "sha256": "51fc55b4c1724e996f8cb3f5307d5c4ebe509cb2558bdd56b929cf3cff7f236c",
+    "size": 202540,
+    "target": null,
+    "type": "file"
+  },
+  "reports/figures/publication-20260817/chloroplast.pairwise_differences.svg": {
+    "mtime_ns": 1787806307032785624,
+    "sha256": "2259c49c46d31012c8a39a96a8d7b096feb8457e9677880cf6c5057cbdded6aa",
+    "size": 160621,
+    "target": null,
+    "type": "file"
+  },
   "reports/figures/publication-20260817/chloroplast.pca.pdf": {
-    "mtime_ns": 1787288090273312849,
+    "mtime_ns": 1787806183959544921,
     "sha256": "594aa54d6f7577921cd14a7093b3d37f9aedb4b57abb354aff32565e490d1018",
     "size": 59080,
     "target": null,
     "type": "file"
   },
   "reports/figures/publication-20260817/chloroplast.pca.png": {
-    "mtime_ns": 1787288090274312834,
+    "mtime_ns": 1787806183588564223,
     "sha256": "8a571c61a30e1f095e66491af658a5c117132a5edf56b74cf57d08cef91d11fd",
     "size": 136368,
     "target": null,
     "type": "file"
   },
   "reports/figures/publication-20260817/chloroplast.pca.svg": {
-    "mtime_ns": 1787288090274312834,
+    "mtime_ns": 1787806184311526636,
     "sha256": "80f8941326cbacaf02f67c05e3209565d1e24e2afc9393c092d1cf5349d4c5bd",
     "size": 128171,
     "target": null,
     "type": "file"
   },
   "reports/figures/publication-20260817/chloroplast.primary_unrooted_tree.pdf": {
-    "mtime_ns": 1787288090274312834,
+    "mtime_ns": 1787806304261902293,
     "sha256": "8c47aa0539f1233e1d3ffc3e0feb3e80e6188d97175e0188a33ff4e5ef178183",
     "size": 78896,
     "target": null,
     "type": "file"
   },
   "reports/figures/publication-20260817/chloroplast.primary_unrooted_tree.png": {
-    "mtime_ns": 1787288090276312804,
+    "mtime_ns": 1787806303823920783,
     "sha256": "042c08a4fbb88bce712e98a80b22f4ae0941f13cb930fdfd8a94827fef3fbf79",
     "size": 263597,
     "target": null,
     "type": "file"
   },
   "reports/figures/publication-20260817/chloroplast.primary_unrooted_tree.svg": {
-    "mtime_ns": 1787288090276312804,
+    "mtime_ns": 1787806304673884913,
     "sha256": "3fd1c56e5c5d80374f3e6d831832321b4bb136b58ec719ee1cd2cff7bc192e1c",
     "size": 222042,
     "target": null,
     "type": "file"
   },
   "reports/figures/publication-20260817/chloroplast.signed_hudson_fst.pdf": {
-    "mtime_ns": 1787288090276312804,
+    "mtime_ns": 1787806186229427156,
     "sha256": "c11ced6909753e1072a0c082d133e7e057bf5228be0fa9c2fe39325a2bd22f07",
     "size": 35130,
     "target": null,
     "type": "file"
   },
   "reports/figures/publication-20260817/chloroplast.signed_hudson_fst.png": {
-    "mtime_ns": 1787288090277312789,
+    "mtime_ns": 1787806186084461756,
     "sha256": "c2177283a06da37662cc6cb675aa8827f47002ba291245f67448567ff5b88d0f",
     "size": 220067,
     "target": null,
     "type": "file"
   },
   "reports/figures/publication-20260817/chloroplast.signed_hudson_fst.svg": {
-    "mtime_ns": 1787288090277312789,
+    "mtime_ns": 1787806186364420170,
     "sha256": "6189d0f2c6dd0cefd69176a09f3fe300de615d54317e9d9f41f98d123d3d2988",
     "size": 99856,
     "target": null,
     "type": "file"
   },
   "reports/figures/publication-20260817/chloroplast.supplementary_admixture.pdf": {
-    "mtime_ns": 1787288090278312774,
+    "mtime_ns": 1787806306069826106,
     "sha256": "8d12008a2d8666d11a982eebb6060cd74db3feb5e8fddf088a396bd3e71352c3",
     "size": 90406,
     "target": null,
     "type": "file"
   },
   "reports/figures/publication-20260817/chloroplast.supplementary_admixture.png": {
-    "mtime_ns": 1787288090278312774,
+    "mtime_ns": 1787806305615845220,
     "sha256": "504ac3f41de599cdf0eeae98a1f714d9124fbeafcb30e871e01c61e182edb84a",
     "size": 235453,
     "target": null,
     "type": "file"
   },
   "reports/figures/publication-20260817/chloroplast.supplementary_admixture.svg": {
-    "mtime_ns": 1787288090280312744,
+    "mtime_ns": 1787806306469809290,
     "sha256": "2bccbf66bc2161f396cb8f53e6340aa36f86ba966cf5280a1fe41c84c820040d",
     "size": 759759,
     "target": null,
     "type": "file"
   },
   "reports/figures/publication-20260817/figure_manifest.tsv": {
-    "mtime_ns": 1787288090280312744,
-    "sha256": "e54860db7c9ad7aa0d9bdcd8beec22fb565bfe6fd3f29fbb518125f7a7f8179b",
-    "size": 6797,
+    "mtime_ns": 1787806314537472418,
+    "sha256": "0745723c9463586247feef3db6d25ac07d0c1dd40e50df858381fb4b3d35cfa5",
+    "size": 7991,
     "target": null,
     "type": "file"
   },
   "reports/figures/publication-20260817/mitochondria.haplotype_network.pdf": {
-    "mtime_ns": 1787288090280312744,
+    "mtime_ns": 1787806308963704652,
     "sha256": "b20ced2eeccd49cce415602dbcde124c87439dcd10202af9e909ae4e916087b9",
     "size": 45324,
     "target": null,
     "type": "file"
   },
   "reports/figures/publication-20260817/mitochondria.haplotype_network.png": {
-    "mtime_ns": 1787288090281312729,
+    "mtime_ns": 1787806308690716090,
     "sha256": "945f5359e915835fc0be5517c08bea294c982b87785a934461dd7bc4ec7fcf48",
     "size": 240326,
     "target": null,
     "type": "file"
   },
   "reports/figures/publication-20260817/mitochondria.haplotype_network.svg": {
-    "mtime_ns": 1787288090281312729,
+    "mtime_ns": 1787806309230693482,
     "sha256": "f76ecbc55a1745f69585b81c83e25456123ba2e06b9dffa6cb3c518349d8e02d",
     "size": 172231,
     "target": null,
     "type": "file"
   },
+  "reports/figures/publication-20260817/mitochondria.pairwise_differences.pdf": {
+    "mtime_ns": 1787806314382478846,
+    "sha256": "ffe38f570009b418564ab8c26c081596f1fc7981db48d84036090421006e8ca9",
+    "size": 71108,
+    "target": null,
+    "type": "file"
+  },
+  "reports/figures/publication-20260817/mitochondria.pairwise_differences.png": {
+    "mtime_ns": 1787806314189486849,
+    "sha256": "f57dbb22d7187db9dea473c9253b0242369c6ce420b32145f4b1ea20abd7c06e",
+    "size": 168981,
+    "target": null,
+    "type": "file"
+  },
+  "reports/figures/publication-20260817/mitochondria.pairwise_differences.svg": {
+    "mtime_ns": 1787806314533472584,
+    "sha256": "1ea6f18cb53593b99e17e0ec619054a90a6565c6460e8ae6fc72892bbd275811",
+    "size": 124864,
+    "target": null,
+    "type": "file"
+  },
   "reports/figures/publication-20260817/mitochondria.pca.pdf": {
-    "mtime_ns": 1787288090281312729,
+    "mtime_ns": 1787806307905748986,
     "sha256": "cf47958ab58ac6b8f933fe533d2d479272ddec7816728ec6aa6ed9af46f392ac",
     "size": 43926,
     "target": null,
     "type": "file"
   },
   "reports/figures/publication-20260817/mitochondria.pca.png": {
-    "mtime_ns": 1787288090282312714,
+    "mtime_ns": 1787806307546579957,
     "sha256": "8b9436213614c7ccd840a94189abbc97a22912e672e81d3ec5686cf36d66bc21",
     "size": 149638,
     "target": null,
     "type": "file"
   },
   "reports/figures/publication-20260817/mitochondria.pca.svg": {
-    "mtime_ns": 1787288090282312714,
+    "mtime_ns": 1787806308252734441,
     "sha256": "5ca2341f0460aad4f6f00772d5ac8f747d53dad05b233abf58c241a5179cab29",
     "size": 125984,
     "target": null,
     "type": "file"
   },
   "reports/figures/publication-20260817/mitochondria.primary_unrooted_tree.pdf": {
-    "mtime_ns": 1787288090283312699,
+    "mtime_ns": 1787806311801586135,
     "sha256": "71d14400ebbf19338f6ef721e1abf21a1ac344bddc15f861df6f19088f24925b",
     "size": 68473,
     "target": null,
     "type": "file"
   },
   "reports/figures/publication-20260817/mitochondria.primary_unrooted_tree.png": {
-    "mtime_ns": 1787288090284312683,
+    "mtime_ns": 1787806311370690501,
     "sha256": "4ad5cdfe8aad24fb76dba41e186e5f15abdd7f0c2d085c4b7e302016a469168d",
     "size": 366983,
     "target": null,
     "type": "file"
   },
   "reports/figures/publication-20260817/mitochondria.primary_unrooted_tree.svg": {
-    "mtime_ns": 1787288090284312683,
+    "mtime_ns": 1787806312212569018,
     "sha256": "02c8a0198a9776d6abb432e15c3416c7773feaeda5c06620dd9b1484bea07ab4",
     "size": 217738,
     "target": null,
     "type": "file"
   },
   "reports/figures/publication-20260817/mitochondria.signed_hudson_fst.pdf": {
-    "mtime_ns": 1787288090285312669,
+    "mtime_ns": 1787806309942663702,
     "sha256": "b6d5ea10bbae168f7eb12c0332558d054d2149cb7badf63a5ce0544172b646d5",
     "size": 34915,
     "target": null,
     "type": "file"
   },
   "reports/figures/publication-20260817/mitochondria.signed_hudson_fst.png": {
-    "mtime_ns": 1787288090285312669,
+    "mtime_ns": 1787806309806669391,
     "sha256": "336f88b1ba1910fe28df1bdf20617bd3aad01536826ce47a525c71f2f6e3f8b4",
     "size": 220698,
     "target": null,
     "type": "file"
   },
   "reports/figures/publication-20260817/mitochondria.signed_hudson_fst.svg": {
-    "mtime_ns": 1787288090286312653,
+    "mtime_ns": 1787806310073658228,
     "sha256": "9852935011fad9c2cde17738877f75d28165eeaf77a5b53ba8fe8f9258371797",
     "size": 99790,
     "target": null,
     "type": "file"
   },
   "reports/figures/publication-20260817/mitochondria.supplementary_admixture.pdf": {
-    "mtime_ns": 1787288090286312653,
+    "mtime_ns": 1787806313596511470,
     "sha256": "fc757ca0f9835ab8cee3c8b4387146dff4647f44782f8ba78e07e7bef3420987",
     "size": 88180,
     "target": null,
     "type": "file"
   },
   "reports/figures/publication-20260817/mitochondria.supplementary_admixture.png": {
-    "mtime_ns": 1787288090287312638,
+    "mtime_ns": 1787806313139530454,
     "sha256": "c6ece771a3b97e401b5475661b384565f65578d4b5f32ebe28713a787f2f8248",
     "size": 251560,
     "target": null,
     "type": "file"
   },
   "reports/figures/publication-20260817/mitochondria.supplementary_admixture.svg": {
-    "mtime_ns": 1787288090288312623,
+    "mtime_ns": 1787806313989088662,
     "sha256": "606a5cd7cfc098bb20ffc5b187671d39359ebbe43988b32682be98ac86d64dcd",
     "size": 750605,
     "target": null,
     "type": "file"
   },
   "reports/figures/publication-20260817/preprocessing_qc.pdf": {
-    "mtime_ns": 1787288090288312623,
+    "mtime_ns": 1787806182992595232,
     "sha256": "2bbd1bb4ff620597cfecbf3efe448249e788307f9ab86f8811a4d130343f727a",
     "size": 32919,
     "target": null,
     "type": "file"
   },
   "reports/figures/publication-20260817/preprocessing_qc.png": {
-    "mtime_ns": 1787288090289312608,
+    "mtime_ns": 1787806182907599662,
     "sha256": "a669baf7dded9fdf76e4f8002c154d477df45e65ec76d223fe3562a191227526",
     "size": 182961,
     "target": null,
     "type": "file"
   },
   "reports/figures/publication-20260817/preprocessing_qc.svg": {
-    "mtime_ns": 1787288090289312608,
+    "mtime_ns": 1787806183068591277,
     "sha256": "a8b373f83fc47e94eb8a586725b489b71d0e0d85600683b316c85db9d7648fe3",
     "size": 194064,
     "target": null,
     "type": "file"
   },
   "reports/figures/publication-20260817/reference_callability.pdf": {
-    "mtime_ns": 1787288090289312608,
+    "mtime_ns": 1787806182667612170,
     "sha256": "87ea0a3c956928eecdde2bb1d3eabfb04aaad12e9ae7168b7e72be7a312e75f2",
     "size": 69897,
     "target": null,
     "type": "file"
   },
   "reports/figures/publication-20260817/reference_callability.png": {
-    "mtime_ns": 1787288090291312578,
+    "mtime_ns": 1787806182534619102,
     "sha256": "efec4ad9b5b9b6a146dc92187b69e4cbd3350fad9b64b7dcc87c19bf17124da0",
     "size": 294341,
     "target": null,
     "type": "file"
   },
   "reports/figures/publication-20260817/reference_callability.svg": {
-    "mtime_ns": 1787288090291312578,
+    "mtime_ns": 1787806182738608470,
     "sha256": "7ee72440d4ab1e5f27c19adfe292a516ef0587a084b35c8d7a22e7b09dd313e6",
     "size": 199831,
     "target": null,
     "type": "file"
   },
   "reports/manuscript_support": {
-    "mtime_ns": 1787288090292050721,
+    "mtime_ns": 1787806326051999561,
     "sha256": null,
     "size": 4096,
     "target": null,
@@ -8491,21 +8701,21 @@
     "type": "file"
   },
   "reports/manuscript_support/publication-20260817": {
-    "mtime_ns": 1787288090292050721,
+    "mtime_ns": 1787806393688400575,
     "sha256": null,
     "size": 4096,
     "target": null,
     "type": "directory"
   },
   "reports/manuscript_support/publication-20260817/canonical_analysis_report.md": {
-    "mtime_ns": 1787288090292050721,
-    "sha256": "fe9a399b6118c598dc7cff6495c619b387f9242057db502ba4662dafdfca0c15",
-    "size": 6303,
+    "mtime_ns": 1787806393689657075,
+    "sha256": "d2a7f468fe162910bac38a3b16be3ed2901254528442d59aeb3d866ed16fa890",
+    "size": 6928,
     "target": null,
     "type": "file"
   },
   "reports/tables": {
-    "mtime_ns": 1787288090292174121,
+    "mtime_ns": 1787806326051999561,
     "sha256": null,
     "size": 4096,
     "target": null,
@@ -8519,21 +8729,21 @@
     "type": "file"
   },
   "reports/tables/publication-20260817": {
-    "mtime_ns": 1787288090292252808,
+    "mtime_ns": 1787806393689696918,
     "sha256": null,
     "size": 4096,
     "target": null,
     "type": "directory"
   },
   "reports/tables/publication-20260817/canonical_summary.tsv": {
-    "mtime_ns": 1787288090292174121,
+    "mtime_ns": 1787806393689696918,
     "sha256": "072df1fe8b7cdcfa0e74c591a505d9165304bc7c2b4b75b526faa54f360ce2dc",
     "size": 303,
     "target": null,
     "type": "file"
   },
   "reports/tables/publication-20260817/review_response_method_resolutions.tsv": {
-    "mtime_ns": 1787288090292252808,
+    "mtime_ns": 1787806393689728016,
     "sha256": "65bf17b2df96bb81dab662ba2f82cb4620ce680faee2f762aabfc5a11c9390ab",
     "size": 1880,
     "target": null,
@@ -12733,7 +12943,7 @@
     "type": "file"
   },
   "results/supplement/publication-20260817": {
-    "mtime_ns": 1787288240859051484,
+    "mtime_ns": 1787806144947644321,
     "sha256": null,
     "size": 4096,
     "target": null,
@@ -14622,6 +14832,55 @@
     "target": null,
     "type": "file"
   },
+  "results/supplement/publication-20260817/pairwise_distances": {
+    "mtime_ns": 1787806147231871204,
+    "sha256": null,
+    "size": 4096,
+    "target": null,
+    "type": "directory"
+  },
+  "results/supplement/publication-20260817/pairwise_distances/chloroplast.sample_pairwise_callable_sites.tsv": {
+    "mtime_ns": 1787806144957643764,
+    "sha256": "252e94eaa0b13d059ef0c83e1b022d532ba20047dceecdbbc37462ae9f289a97",
+    "size": 542436,
+    "target": null,
+    "type": "file"
+  },
+  "results/supplement/publication-20260817/pairwise_distances/chloroplast.sample_pairwise_differences.tsv": {
+    "mtime_ns": 1787806144953320642,
+    "sha256": "5090cf1ecdbd206fddc2e21254411662b58399b5373cf46df48ab9235bd7761d",
+    "size": 294428,
+    "target": null,
+    "type": "file"
+  },
+  "results/supplement/publication-20260817/pairwise_distances/chloroplast.sample_pairwise_distances.tsv": {
+    "mtime_ns": 1787806144998641479,
+    "sha256": "679d9ff6851feea37ae6d58c254441ac5faf43a0caa7600b3c6ccdf5e3326dee",
+    "size": 2920775,
+    "target": null,
+    "type": "file"
+  },
+  "results/supplement/publication-20260817/pairwise_distances/mitochondria.sample_pairwise_callable_sites.tsv": {
+    "mtime_ns": 1787806147231871204,
+    "sha256": "9e483864ad8819a8bee8f6e4917ec4fa82206f66102b1f2b9327016ef39525d5",
+    "size": 450754,
+    "target": null,
+    "type": "file"
+  },
+  "results/supplement/publication-20260817/pairwise_distances/mitochondria.sample_pairwise_differences.tsv": {
+    "mtime_ns": 1787806147226517678,
+    "sha256": "752338441b0b73d29ea09f7c52e213032a172c8fe5d38f69fed441325718a535",
+    "size": 193060,
+    "target": null,
+    "type": "file"
+  },
+  "results/supplement/publication-20260817/pairwise_distances/mitochondria.sample_pairwise_distances.tsv": {
+    "mtime_ns": 1787806147269515294,
+    "sha256": "23d5fc93448e0dd9bf46b36e2eeaf78b8fe320728cabc1635c912e04a1c431fd",
+    "size": 2781304,
+    "target": null,
+    "type": "file"
+  },
   "results/supplement/publication-20260817/shared_partitioned_concatenated.fa": {
     "mtime_ns": 1787288240854163437,
     "sha256": "e3926bab8d6302688623bfd9e86b8275cafec179dc35cab5e47aa5f24704f65f",
@@ -14658,7 +14917,7 @@
     "type": "file"
   },
   "results/trees/publication-20260817": {
-    "mtime_ns": 1787288240865560848,
+    "mtime_ns": 1787804307510400034,
     "sha256": null,
     "size": 4096,
     "target": null,
@@ -14815,6 +15074,41 @@
     "mtime_ns": 1787288240906319008,
     "sha256": "ad54d991cb0f1a71e8c082e9ce0adb9cddce9b9d6279b7f9e93e311b985fc19c",
     "size": 55734947,
+    "target": null,
+    "type": "file"
+  },
+  "results/trees/publication-20260817/rendered": {
+    "mtime_ns": 1787804309882406772,
+    "sha256": null,
+    "size": 4096,
+    "target": null,
+    "type": "directory"
+  },
+  "results/trees/publication-20260817/rendered/chloroplast.primary.png": {
+    "mtime_ns": 1787804308787674697,
+    "sha256": "14814a47f8d46f046061fee222298d21dea0caa6fc1e62b2003173185a92aa43",
+    "size": 1839779,
+    "target": null,
+    "type": "file"
+  },
+  "results/trees/publication-20260817/rendered/chloroplast.primary.svg": {
+    "mtime_ns": 1787804309038019664,
+    "sha256": "010be70dbcab530815ced24511afbbf85f01f734795c73b14e65836947fd06e8",
+    "size": 806383,
+    "target": null,
+    "type": "file"
+  },
+  "results/trees/publication-20260817/rendered/mitochondria.primary.png": {
+    "mtime_ns": 1787804309821473010,
+    "sha256": "0d908677377d1032e939719a5bd34764d00f7551e6ae11006ac4affaef7825f5",
+    "size": 1806779,
+    "target": null,
+    "type": "file"
+  },
+  "results/trees/publication-20260817/rendered/mitochondria.primary.svg": {
+    "mtime_ns": 1787804310046407240,
+    "sha256": "3ed6ede8eb57c1f1ded1b24851f92552dbac0cc5ea1a99f35b0c7297c078d574",
+    "size": 732970,
     "target": null,
     "type": "file"
   },
@@ -15085,7 +15379,7 @@
     "type": "file"
   },
   "work/publication-20260817": {
-    "mtime_ns": 1787231891236983623,
+    "mtime_ns": 1787806314537472418,
     "sha256": null,
     "size": 4096,
     "target": null,

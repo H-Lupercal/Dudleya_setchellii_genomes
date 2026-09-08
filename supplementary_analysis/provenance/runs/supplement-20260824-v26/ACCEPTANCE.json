@@ -4,7 +4,7 @@
     "status": "PASS"
   },
   "artifact_manifest": "supplementary_analysis/provenance/manifests/supplement-20260824-v26.final_artifacts.tsv",
-  "artifact_manifest_sha256": "1c480d1aa148ae6532367912ca210a61c57e7171ecd2474627482de1774f22fd",
+  "artifact_manifest_sha256": "ae69eeba24769236b8c46b82de2056b63a9c71e5c54292bae5f9f5da56652545",
   "base_run_id": "publication-20260817",
   "canonical_counts": {
     "observed": {

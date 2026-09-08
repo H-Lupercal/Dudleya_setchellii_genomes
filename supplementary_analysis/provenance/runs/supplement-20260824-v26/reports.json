@@ -12,21 +12,21 @@
     "commands": [
       "write manuscript support and table manifests"
     ],
-    "digest": "bab19c933919178d1501dacbe628d14a9c4f13dfc39f2c928d5ada599d218a4c",
-    "git_commit": "24e2877c88fe98975a946522de54708c0040b65d",
+    "digest": "bc8d5d43b33102917ff392b6f2934df5804679d25872d156bcef6cb8ce57cbca",
+    "git_commit": "9d9976b982ccbe996a6f8a654f0d9d97587f3d42",
     "inputs": {
       "canonical_publication/pipeline/src/organelle_pipeline/analysis.py": "539cd1780aaea88fb361bcaf72613b3be54826799a603b94094de6194c1d51ed",
       "canonical_publication/pipeline/src/organelle_pipeline/consensus.py": "3dc9acaae5c284a739bde0267163fab1fc74400b4575853d8a73c962f4bdc22e",
       "canonical_publication/pipeline/src/organelle_pipeline/haplotypes.py": "47ae60ab2255154b81293e8543e4a885cc576a6d38791214ed7c5308075d2fc7",
       "canonical_publication/pipeline/src/organelle_pipeline/ordination.py": "00020dbe696d617433803ba3e183bbb102dfb58b500dcf394834a40739cef056",
-      "canonical_publication/pipeline/src/organelle_pipeline/popgen.py": "4a9d3708f181fd77d211d04abe699a2801b7ac21f518c75a09a25f7033c44ba2",
+      "canonical_publication/pipeline/src/organelle_pipeline/popgen.py": "605f10ca3454b082709797c8293fb326f97b4d4b5f34e50190552b60fa3b84b2",
       "canonical_publication/pipeline/src/organelle_pipeline/variants.py": "81656213ebdd4e08201380d18bfdc71f0c61a62e314996558061df7ced3b9243",
       "supplementary_analysis/config/supplementary_config.v2.6.toml": "c9067a67b35b03070cf7aa874a6f0368e8834f4748c0ce034b891f3dbebfb2a8",
       "supplementary_analysis/pipeline/scripts/run_pipeline.py": "7eabddba7163128b535e5abd7497af15b05ddde7e81335bb403b9b6238db1758",
       "supplementary_analysis/pipeline/scripts/run_stage.py": "31d9bc5ac7db1bb5822a6a8ac76a728079a270ce4a3d6a3660d4db45d4fbe2d1",
       "supplementary_analysis/pipeline/src/dudleya_supplement/__init__.py": "41f7b69d55ff6cefcae56d0d8abf2cda8611f6d958608e8a072b18372beb71cd",
-      "supplementary_analysis/pipeline/src/dudleya_supplement/comparative.py": "f425da4fea172717460e77e62e40677699ceb9e3f43224a620c85260283e6169",
-      "supplementary_analysis/pipeline/src/dudleya_supplement/comparative_analysis.py": "3c8aef2e396d08f3be465869684d16c6d6b8f80d54f862f2348697099f507ced",
+      "supplementary_analysis/pipeline/src/dudleya_supplement/comparative.py": "54ee9719cf005585d769dd260e21a2d575dddb21fcef1b8ef414a6bcdbd68b2b",
+      "supplementary_analysis/pipeline/src/dudleya_supplement/comparative_analysis.py": "f5da0aeb8ee3c8a3001628e110da0459c827a01bff3b5f8c04b202bc4b078da7",
       "supplementary_analysis/pipeline/src/dudleya_supplement/configuration.py": "dfe1ebcc91ee308fd7a253a17bb4e47664ae79b48b6fcb0b38a7f3a5c24fed3c",
       "supplementary_analysis/pipeline/src/dudleya_supplement/documentation.py": "81a9724433ec850cd6e9771a22dcd675b0a48d471c184a620827f86c79d054b9",
       "supplementary_analysis/pipeline/src/dudleya_supplement/figures.py": "77e7ec45380f277696aea92edb074665a31a0ef670b2e07b52f94943ed439e7a",
@@ -46,18 +46,18 @@
       "supplementary_analysis/pipeline/src/dudleya_supplement/stages.py": "bdb86a42e882239ce1a87f43ac4b567716a2415edaa53d74a12e26188388a7dc",
       "supplementary_analysis/pipeline/src/dudleya_supplement/technical_sensitivity.py": "fe490190bbec48dd5aa07405b543a3f36b9560f9c58f0abd572233007844e387",
       "supplementary_analysis/pipeline/src/dudleya_supplement/workflow.py": "aa6978859891dc9993e097a84f24b5d0ff2280d4c4b5d5a08c8f508f32742701",
-      "supplementary_analysis/provenance/manifests/publication-20260817.canonical_filesystem_snapshot.json": "574bfe9807949286b402032357f6473d9fa62bb51b0fd260c9a64aab5cb60d90"
+      "supplementary_analysis/provenance/manifests/publication-20260817.canonical_filesystem_snapshot.json": "20642b7e4ed1fc359ea3449b3ac7e5f2e96807a217d92f49d1c74f6f9c08a2d6"
     },
     "stage": "reports",
     "upstream": {
-      "figures": "648072da6b9c8f859550c62ff3a912303f3721fe6c97656dfa2d5c864aaa54bc"
+      "figures": "55791ad9ad582d238681c50dd14698dccbc13cee332a7f5e382286d54aeb7981"
     }
   },
   "outputs": {
-    "supplementary_analysis/reports/manuscript_support/supplement-20260824-v26/claim_analysis_decisions.tsv": "ecf252dcd3b4fb22dd1e9d1e98f6fe7519687dde01348e9efa275cf82919c0e5",
+    "supplementary_analysis/reports/manuscript_support/supplement-20260824-v26/claim_analysis_decisions.tsv": "b0513bd877d606f614082f436cda90b456270dfc5ba456b83eeb1aca36950c5e",
     "supplementary_analysis/reports/manuscript_support/supplement-20260824-v26/geography_status.tsv": "0768c9355e818fbfe44c3a672a1abeb1266eae74274f621402fb8c235c76afcb",
-    "supplementary_analysis/reports/manuscript_support/supplement-20260824-v26/supplementary_analysis_report.md": "35dd8f8a9243c1bc0e32b192549f6236494f917adc2490a613d4a070fb626a9b",
-    "supplementary_analysis/reports/tables/supplement-20260824-v26/table_manifest.tsv": "ef766bbaa15e8491634940f88c968c891dbfc6f9a8b7f65234243b7959e3ef8d"
+    "supplementary_analysis/reports/manuscript_support/supplement-20260824-v26/supplementary_analysis_report.md": "57d0f1a587dc909ae81f613b78957bcf13e36cc3a20e4bf8d39ef5ed503a3e84",
+    "supplementary_analysis/reports/tables/supplement-20260824-v26/table_manifest.tsv": "566ef589763108d1a4ef46dd8e2d3a0347190e329ee149612d66214313c6223f"
   },
   "stage": "reports",
   "status": "complete"
