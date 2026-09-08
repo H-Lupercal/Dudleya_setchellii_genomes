@@ -4,13 +4,20 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 import pytest
 from Bio import Phylo
-from dudleya_supplement.comparative import expected_pair_count, normalized_unrooted_rf, validate_resampling_spec
+from dudleya_supplement.comparative import (
+    expected_pair_count,
+    normalized_unrooted_rf,
+    supported_contracted_tree,
+    unrooted_splits,
+    validate_resampling_spec,
+)
+from dudleya_supplement.comparative_analysis import packed_callable_nucleotide_diversity, population_pi_resampling_rows
 from dudleya_supplement.documentation import claim_decision_path, write_claim_decisions
 from dudleya_supplement.figures import FIGURE_FAMILIES, validate_figure_manifest
 from dudleya_supplement.finalization import _artifact_paths, resolve_phase2_claims, scientific_claim_summary
 from dudleya_supplement.rendering import _save
 from dudleya_supplement.reporting import acceptance_checks
-from organelle_pipeline.popgen import callable_nucleotide_diversity
+from organelle_pipeline.popgen import callable_nucleotide_diversity, pack_sequence
 
 
 def test_population_pair_count_formula() -> None:
@@ -55,6 +62,28 @@ def test_callable_denominator_is_recalculated_for_each_sample_draw() -> None:
     assert first.compared_sites != second.compared_sites
 
 
+def test_population_pi_resampling_uses_jointly_callable_sites() -> None:
+    rows = population_pi_resampling_rows(
+        {"A": "AAAA", "B": "AANA", "C": "ATAA", "D": "AAAT"},
+        {"POP": ["A", "B", "C", "D"]},
+        draws=1,
+        seed=424201,
+        sample_size=4,
+    )
+
+    assert rows[0]["pairwise_differences"] == 6
+    assert rows[0]["pairwise_callable_sites"] == 18
+    assert float(rows[0]["nucleotide_diversity"]) == pytest.approx(1 / 3)
+
+
+def test_packed_diversity_matches_canonical_joint_callability() -> None:
+    sequences = ["AAAA", "AANA", "ATAA", "AAAT"]
+
+    packed = packed_callable_nucleotide_diversity([pack_sequence(sequence) for sequence in sequences])
+
+    assert packed == callable_nucleotide_diversity(sequences)
+
+
 def test_multifurcating_unrooted_rf_is_supported(tmp_path: Path) -> None:
     left_path = tmp_path / "left.tree"
     right_path = tmp_path / "right.tree"
@@ -66,6 +95,15 @@ def test_multifurcating_unrooted_rf_is_supported(tmp_path: Path) -> None:
     assert numerator >= 0
     assert denominator >= numerator
     assert 0 <= normalized <= 1
+
+
+def test_support_contraction_uses_strongest_edge_inducing_restricted_split(tmp_path: Path) -> None:
+    tree_path = tmp_path / "nested_support.treefile"
+    tree_path.write_text("(((A:1,B:1)70.7/100:1,X:1)92/96:1,C:1,D:1,E:1);\n")
+
+    contracted = supported_contracted_tree(tree_path, {"A", "B", "C", "D", "E"})
+
+    assert frozenset({"A", "B"}) in unrooted_splits(contracted)
 
 
 def test_all_figure_formats_use_supported_metadata(tmp_path: Path) -> None:

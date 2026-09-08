@@ -31,9 +31,35 @@ def _support_pair(name: str | None) -> tuple[float, float]:
         return 0.0, 0.0
 
 
+def _canonical_split(side: set[str], taxa: set[str]) -> frozenset[str] | None:
+    complement = taxa - side
+    if len(side) < 2 or len(complement) < 2:
+        return None
+    canonical = side if (len(side), sorted(side)) <= (len(complement), sorted(complement)) else complement
+    return frozenset(canonical)
+
+
 def supported_contracted_tree(path: Path, taxa: set[str]):
     """Read, prune, and contract an unrooted IQ-TREE topology."""
     tree = Phylo.read(path, "newick")
+    terminal_names = [terminal.name for terminal in tree.get_terminals()]
+    if len(terminal_names) != len(set(terminal_names)):
+        raise ValueError(f"Tree contains duplicate terminal names: {path}")
+    if not taxa <= set(terminal_names):
+        raise ValueError(f"Tree is missing requested shared taxa: {path}")
+    strongest_support: dict[frozenset[str], tuple[float, float]] = {}
+    for clade in tree.get_nonterminals(order="postorder"):
+        side = {terminal.name for terminal in clade.get_terminals()} & taxa
+        split = _canonical_split(side, taxa)
+        if split is None:
+            continue
+        support = _support_pair(clade.name)
+        previous = strongest_support.get(split)
+        if previous is None or (min(support), *support) > (min(previous), *previous):
+            strongest_support[split] = support
+    supported_splits = {
+        split for split, (sh_alrt, ufboot) in strongest_support.items() if sh_alrt >= 80 and ufboot >= 95
+    }
     for terminal in list(tree.get_terminals()):
         if terminal.name not in taxa:
             tree.prune(terminal)
@@ -43,23 +69,26 @@ def supported_contracted_tree(path: Path, taxa: set[str]):
         for clade in list(tree.get_nonterminals(order="postorder")):
             if clade is tree.root:
                 continue
-            sh_alrt, ufboot = _support_pair(clade.name)
-            if sh_alrt < 80 or ufboot < 95:
+            side = {terminal.name for terminal in clade.get_terminals()}
+            split = _canonical_split(side, taxa)
+            if split is not None and split not in supported_splits:
                 tree.collapse(clade)
                 changed = True
                 break
+            if split is not None:
+                sh_alrt, ufboot = strongest_support[split]
+                clade.name = f"{sh_alrt:g}/{ufboot:g}"
     tree.rooted = False
     return tree
 
 
 def unrooted_splits(tree) -> set[frozenset[str]]:
-    terminals = frozenset(tip.name for tip in tree.get_terminals())
+    terminals = {tip.name for tip in tree.get_terminals()}
     splits: set[frozenset[str]] = set()
     for clade in tree.get_nonterminals():
-        side = frozenset(tip.name for tip in clade.get_terminals())
-        if 1 < len(side) < len(terminals) - 1:
-            complement = terminals - side
-            splits.add(side if tuple(sorted(side)) <= tuple(sorted(complement)) else complement)
+        split = _canonical_split({tip.name for tip in clade.get_terminals()}, terminals)
+        if split is not None:
+            splits.add(split)
     return splits
 
 

@@ -11,6 +11,7 @@ from pathlib import Path
 import numpy as np
 from Bio import Phylo, SeqIO
 from organelle_pipeline.ordination import prepare_haploid_pca_matrix
+from organelle_pipeline.popgen import DiversityResult, PackedSequence, pack_sequence
 from scipy.stats import spearmanr
 from sklearn.decomposition import PCA
 
@@ -104,6 +105,67 @@ def summarize_population_resampling(
         summary[f"{population}_median_pi"] = medians[population]
         summary[f"{population}_fraction_other_draws_below_median"] = float(np.mean(np.asarray(other_values) < medians[population]))
     return summary
+
+
+def population_pi_resampling_rows(
+    sequences: dict[str, str],
+    population_samples: dict[str, list[str]],
+    *,
+    draws: int,
+    seed: int,
+    sample_size: int,
+) -> list[dict[str, object]]:
+    """Generate population diversity draws using one jointly-callable site set per draw."""
+    rng = np.random.default_rng(seed)
+    packed_sequences = {sample: pack_sequence(sequence) for sample, sequence in sequences.items()}
+    rows: list[dict[str, object]] = []
+    for population, samples in sorted(population_samples.items()):
+        if len(samples) < sample_size:
+            continue
+        for draw in range(1, draws + 1):
+            chosen = sorted(rng.choice(samples, size=sample_size, replace=False).tolist())
+            diversity = packed_callable_nucleotide_diversity([packed_sequences[sample] for sample in chosen])
+            rows.append(
+                {
+                    "population": population,
+                    "draw": draw,
+                    "seed": seed,
+                    "sample_size": sample_size,
+                    "sample_ids": ",".join(chosen),
+                    "pairwise_differences": diversity.differences,
+                    "pairwise_callable_sites": diversity.compared_sites,
+                    "nucleotide_diversity": f"{diversity.pi:.12g}" if diversity.compared_sites else "nan",
+                }
+            )
+    return rows
+
+
+def packed_callable_nucleotide_diversity(sequences: list[PackedSequence]) -> DiversityResult:
+    """Calculate canonical joint-callability diversity from packed sequences."""
+    if not sequences:
+        return DiversityResult(0, 0, 0, math.nan)
+    lengths = {sequence.length for sequence in sequences}
+    if len(lengths) != 1:
+        raise ValueError("Nucleotide-diversity sequences must have equal lengths")
+    jointly_callable = sequences[0].callable_mask
+    for sequence in sequences[1:]:
+        jointly_callable &= sequence.callable_mask
+    jointly_callable_sites = jointly_callable.bit_count()
+    differences = 0
+    for left, right in combinations(sequences, 2):
+        matches = sum(
+            (left_mask & right_mask & jointly_callable).bit_count()
+            for left_mask, right_mask in zip(left.base_masks, right.base_masks, strict=True)
+        )
+        differences += jointly_callable_sites - matches
+    pair_count = len(sequences) * (len(sequences) - 1) // 2
+    compared_sites = jointly_callable_sites * pair_count
+    return DiversityResult(
+        differences=differences,
+        compared_sites=compared_sites,
+        jointly_callable_sites=jointly_callable_sites,
+        pi=(differences / compared_sites) if compared_sites else math.nan,
+    )
 
 
 def run_technical_confounders(root: Path, run_id: str) -> list[Path]:
@@ -485,37 +547,13 @@ def run_population_resampling(root: Path, run_id: str) -> list[Path]:
     for sample in cp:
         if corrected[sample]["population_inference_eligible"] == "yes":
             population_samples[metadata[sample]].append(sample)
-    pair_stats: dict[tuple[str, str], tuple[int, int]] = {}
-    for samples in population_samples.values():
-        for left, right in combinations(samples, 2):
-            callable_sites = differences = 0
-            for a, b in zip(cp[left], cp[right], strict=True):
-                if a in "ACGT" and b in "ACGT":
-                    callable_sites += 1
-                    differences += a != b
-            pair_stats[tuple(sorted((left, right)))] = (differences, callable_sites)
-    rng = np.random.default_rng(424201)
-    pi_rows = []
-    for population, samples in sorted(population_samples.items()):
-        if len(samples) < 4:
-            continue
-        for draw in range(1, 1001):
-            chosen = sorted(rng.choice(samples, size=4, replace=False).tolist())
-            values = [pair_stats[tuple(sorted(pair))] for pair in combinations(chosen, 2)]
-            differences = sum(value[0] for value in values)
-            denominator = sum(value[1] for value in values)
-            pi_rows.append(
-                {
-                    "population": population,
-                    "draw": draw,
-                    "seed": 424201,
-                    "sample_size": 4,
-                    "sample_ids": ",".join(chosen),
-                    "pairwise_differences": differences,
-                    "pairwise_callable_sites": denominator,
-                    "nucleotide_diversity": f"{differences / denominator:.12g}" if denominator else "nan",
-                }
-            )
+    pi_rows = population_pi_resampling_rows(
+        cp,
+        population_samples,
+        draws=1000,
+        seed=424201,
+        sample_size=4,
+    )
     pi_path = output_dir / "population_pi_n4_resampling.tsv"
     write_tsv(pi_path, pi_rows, list(pi_rows[0]), root)
     summary = summarize_population_resampling(site_rows, pi_rows)
