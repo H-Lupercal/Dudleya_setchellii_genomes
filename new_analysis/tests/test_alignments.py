@@ -1,0 +1,101 @@
+"""Exercise the actual CLI and external tools without using cohort reads."""
+import csv
+import json
+import random
+import subprocess
+import tempfile
+import unittest
+from pathlib import Path
+
+from Bio import Phylo, SeqIO
+from Bio.Seq import Seq
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+class AlignmentWorkflow(unittest.TestCase):
+    def test_reads_to_callable_cp_and_mt(self):
+        # Distinct synthetic contigs allow competitive mapping. Cover the middle
+        # densely, leave the flanks uncovered, and give one sample no MT reads.
+        rng = random.Random(154)
+        reference = {name: ''.join(rng.choices('ACGT', k=700)) for name in ('chloroplast', 'mitochondria')}
+        with tempfile.TemporaryDirectory() as temp:
+            work = Path(temp)
+            (work / 'reference.fa').write_text(''.join(f'>{k}\n{v}\n' for k, v in reference.items()))
+            rows = ['sample\tpopulation\tr1\tr2\n']
+            for sample in ('A', 'B', 'C', 'D'):
+                reads = [[], []]
+                for name, sequence in reference.items():
+                    if sample == 'D' and name == 'mitochondria':
+                        continue
+                    if sample in ('C', 'D'):
+                        changed = 'A' if sequence[300] != 'A' else 'C'
+                        sequence = sequence[:300] + changed + sequence[301:]
+                    for start in range(175, 322, 3):
+                        fragments = (sequence[start:start+100], str(Seq(sequence[start+122:start+222]).reverse_complement()))
+                        for j, fragment in enumerate(fragments):
+                            reads[j].append(f'@{name}_{start}/{j+1}\n{fragment}\n+\n{"I" * 100}\n')
+                for j in range(2):
+                    (work / f'{sample}_{j+1}.fq').write_text(''.join(reads[j]))
+                population = 'P' if sample in ('A', 'B') else 'Q'
+                rows.append(f'{sample}\t{population}\t{sample}_1.fq\t{sample}_2.fq\n')
+            (work / 'samples.tsv').write_text(''.join(rows))
+            for organelle, contig in [('cp', 'chloroplast'), ('mt', 'mitochondria')]:
+                # CP analysis retains some positions not used to calculate breadth.
+                (work / 'allow.bed').write_text(f'{contig}\t285\t425\n')
+                # Exclude bases which would otherwise have reads, not just uncovered flanks.
+                (work / 'analysis.bed').write_text(f'{contig}\t260\t415\n')
+                command = ['bash', str(ROOT / f'01_callable_alignments/{organelle}/run.sh'),
+                           '--manifest', 'samples.tsv', '--reference', 'reference.fa',
+                           '--analysis-bed', 'analysis.bed', '--output-dir', 'out',
+                           '--threads', '2', '--min-breadth', '0.70']
+                if organelle == 'mt':
+                    (work / 'exclude.bed').write_text(f'{contig}\t0\t250\n{contig}\t425\t700\n')
+                    command.extend(['--exclude-bed', 'exclude.bed'])
+                else:
+                    command.extend(['--eligibility-bed', 'allow.bed'])
+                result = subprocess.run(command, cwd=work, text=True, capture_output=True)
+                output = work / 'out' / organelle
+                detail = output / 'commands.log'
+                self.assertEqual(result.returncode, 0, result.stdout + result.stderr + (
+                    detail.read_text()[-5000:] if detail.exists() else ''))
+                with (output / 'callable_alignment.fa').open() as handle:
+                    records = SeqIO.to_dict(SeqIO.parse(handle, 'fasta'))
+                expected = 'ABCD' if organelle == 'cp' else 'ABC'
+                self.assertEqual(list(records), list(expected))
+                self.assertEqual(len(records['A']), 700)
+                self.assertEqual(str(records['A'].seq)[240], 'N')
+                self.assertEqual(str(records['A'].seq)[255], 'N')
+                self.assertEqual(str(records['A'].seq)[280], reference[contig][280])
+                self.assertEqual(str(records['A'].seq)[300], reference[contig][300])
+                self.assertNotIn(str(records['C'].seq)[300], ('N', reference[contig][300]))
+                summary = json.loads((output / 'alignment_summary.json').read_text())
+                self.assertEqual(summary['alignment_samples'], len(expected))
+                self.assertEqual(summary['variable_columns'], 1)
+                with (output / 'eligible_samples.tsv').open() as handle:
+                    self.assertEqual([r['sample'] for r in csv.DictReader(handle, delimiter='\t')], list(expected))
+                if organelle == 'mt':
+                    with (output / 'sample_qc.tsv').open() as handle:
+                        by_sample = {r['sample']: r for r in csv.DictReader(handle, delimiter='\t')}
+                    self.assertEqual(by_sample['D']['status'], 'excluded_low_breadth')
+                else:
+                    self.assertFalse((work / 'out/mt').exists())
+                # Feed the generated FASTA and eligible-sample TSV directly
+                # into the existing downstream tools, without renaming IDs.
+                tree_run = ROOT / f'02_organelle_trees/{organelle}/run.sh'
+                stats_run = ROOT / f'03_population_genetics/{organelle}/run.sh'
+                for launcher, options in (
+                    (tree_run, ['--model', 'JC', '--compute-p-distance', '--output-dir', 'trees']),
+                    (stats_run, ['--metadata', str(output / 'eligible_samples.tsv'), '--output-dir', 'stats']),
+                ):
+                    downstream = subprocess.run(['bash', str(launcher), '--alignment',
+                                                 str(output / 'callable_alignment.fa'), *options],
+                                                cwd=work, text=True, capture_output=True)
+                    self.assertEqual(downstream.returncode, 0, downstream.stdout + downstream.stderr)
+                tree = Phylo.read(work / 'trees' / organelle / 'ml.treefile', 'newick')
+                self.assertCountEqual([tip.name for tip in tree.get_terminals()], expected)
+                with (work / 'stats' / organelle / 'hudson_fst.tsv').open() as handle:
+                    pair, = csv.DictReader(handle, delimiter='\t')
+                # Both CP populations are fixed for different bases. For MT,
+                # population Q is a singleton and FST must stay undefined.
+                self.assertEqual(pair['fst'], '1.0' if organelle == 'cp' else 'nan')

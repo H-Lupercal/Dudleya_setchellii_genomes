@@ -1,0 +1,25 @@
+# Create a fresh environment from the repository root:
+#   micromamba env create --strict-channel-priority -f new_analysis/environment.yml
+# Neither installation nor use of this environment requires previous_analysis/.
+name: dudleya-expanded
+channels:
+  - conda-forge
+  - bioconda
+  - nodefaults
+
+dependencies:
+  # Use a Python release with builds for all the packages below.
+  - python=3.12
+  # Step 01: paired-read QC, competitive mapping, BAM processing and haploid calls.
+  - fastp=1.3.6
+  - bwa=0.7.19
+  - samtools=1.23.1
+  - bcftools=1.24
+  # Step 02: IQ-TREE runs maximum-likelihood inference; Biopython reads
+  # alignments and trees and provides a Neighbor Joining implementation.
+  - iqtree=3.1.2
+  - biopython=1.88
+  # Step 03: NumPy handles arrays; scikit-allel supplies Hudson FST and
+  # pairwise-diversity functions for the new implementation to validate.
+  - numpy=2.5.5
+  - scikit-allel=1.3.13
