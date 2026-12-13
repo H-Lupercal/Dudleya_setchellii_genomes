@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# Run only mt callable alignment preparation using the active environment.
+set -euo pipefail
+step_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
+exec python "$step_dir/build_alignment.py" "$@" --organelle mt
