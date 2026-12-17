@@ -10,6 +10,7 @@ import csv
 import hashlib
 import json
 import math
+import os
 import re
 import shlex
 import shutil
@@ -21,7 +22,6 @@ from pathlib import Path
 import numpy as np
 from Bio import SeqIO
 
-
 CONTIG = {'cp': 'chloroplast', 'mt': 'mitochondria'}
 TOOLS = ('fastp', 'bwa', 'samtools', 'bcftools')
 BASES = 'ACGT'
@@ -30,8 +30,10 @@ BASES = 'ACGT'
 class Commands:
     """Keep exact external commands and diagnostics in the run directory."""
 
-    def __init__(self, log):
+    def __init__(self, log, pass_fds=()):
         self.log = log
+        # Mapping subprocesses can retain the writer's lock on a hard stop.
+        self.pass_fds = pass_fds
 
     def record(self, command):
         command = list(map(str, command))
@@ -40,7 +42,8 @@ class Commands:
         return command
 
     def run(self, *command, **options):
-        return subprocess.run(self.record(command), stderr=self.log, check=True, **options)
+        return subprocess.run(self.record(command), stderr=self.log, check=True,
+                              pass_fds=self.pass_fds, **options)
 
     def lines(self, *command):
         # Exhaust the iterator to verify the subprocess completed successfully.
@@ -105,10 +108,9 @@ def intervals(mask):
             yield start, end + 1
 
 
-def map_library(cmd, row, reference, contig, output, args):
-    """Trim, map competitively, mark duplicates, then keep only target alignments."""
+def map_library(cmd, row, reference, targets, output, args):
+    """Trim and map once; extract the requested contigs after duplicate marking."""
     sample = row['sample']
-    bam = output / 'bams' / f'{sample}.bam'
     # Remove intermediates per library rather than accumulating trimmed FASTQs
     # and unfiltered BAMs for the entire cohort on disk.
     with tempfile.TemporaryDirectory(dir=output) as directory:
@@ -121,7 +123,8 @@ def map_library(cmd, row, reference, contig, output, args):
         # BWA emits SAM. Pipe it into name sorting so no large text SAM lands on disk.
         rg = rf'@RG\tID:{sample}\tSM:{sample}'
         bwa = cmd.record(('bwa', 'mem', '-t', args.threads, '-R', rg, reference, r1, r2))
-        with subprocess.Popen(bwa, stdout=subprocess.PIPE, stderr=cmd.log) as mapper:
+        with subprocess.Popen(bwa, stdout=subprocess.PIPE, stderr=cmd.log,
+                              pass_fds=cmd.pass_fds) as mapper:
             try:
                 cmd.run('samtools', 'sort', '-n', '-o', work / 'name.bam', '-', stdin=mapper.stdout)
             finally:
@@ -136,10 +139,11 @@ def map_library(cmd, row, reference, contig, output, args):
         cmd.run('samtools', 'markdup', work / 'coordinate.bam', work / 'marked.bam')
         (work / 'coordinate.bam').unlink()
         cmd.run('samtools', 'index', work / 'marked.bam')
-        # Drop unmapped, secondary, failed-QC, duplicate and supplementary reads.
-        cmd.run('samtools', 'view', '-b', '-F', 3844, '-o', bam, work / 'marked.bam', contig)
-        cmd.run('samtools', 'index', bam)
-    return bam
+        # Keep the baseline filter and record order for each target. Both
+        # extractions read the same BAM when sharing the mapping pass.
+        for contig, bam in targets.items():
+            cmd.run('samtools', 'view', '-b', '-F', 3844, '-o', bam, work / 'marked.bam', contig)
+            cmd.run('samtools', 'index', bam)
 
 
 def depth_mask(cmd, bam, length, args):
@@ -205,9 +209,9 @@ def align_from_calls(cmd, reference, target, sequence, bed, eligible, output, ar
             if as_int(depth) < args.min_depth or '.' in pl:
                 continue
             values = list(map(int, pl.split(',')))
-            if len(values) == alleles * (alleles + 1) // 2:
-                if min(values[k] for k in alternatives) - values[0] >= args.min_genotype_quality:
-                    bases[index] = ord(ref)
+            if (len(values) == alleles * (alleles + 1) // 2
+                    and min(values[k] for k in alternatives) - values[0] >= args.min_genotype_quality):
+                bases[index] = ord(ref)
 
     # At proposed variant positions, replace the invariant pass with joint
     # calls. A rejected SNP or complex allele must not become reference by default.
@@ -244,6 +248,7 @@ def main():
     region.add_argument('--eligibility-bed', type=Path, help='Inclusion intervals for breadth.')
     region.add_argument('--exclude-bed', type=Path, help='Excluded intervals, such as MT self-repeats.')
     parser.add_argument('--analysis-bed', type=Path, help='Optional analysis inclusion intervals; separate from CP breadth.')
+    parser.add_argument('--mapping-cache', type=Path, help='Use verified BAMs from map/run.sh; do not remap.')
     parser.add_argument('--threads', type=int, default=4)
     parser.add_argument('--min-depth', type=int, default=5)
     parser.add_argument('--min-breadth', type=float, default=.80)
@@ -277,10 +282,18 @@ def main():
     # one copy, so its BED need not be a subset. MT repeats remain excluded.
     if args.organelle == 'mt' and (analysis & ~accessible).any():
         parser.error('MT analysis BED must not include sites outside its eligibility mask.')
+    cached = None
+    if args.mapping_cache:
+        from mapping_cache import cached_bams
+
+        # Check the complete cache before creating any organelle output.
+        cached = cached_bams(args.mapping_cache, rows, args.reference, args.threads, args.organelle)
     output = (args.output_dir / args.organelle).resolve()
     output.mkdir(parents=True, exist_ok=False)
-    for name in ('fastp', 'bams'):
-        (output / name).mkdir()
+    os.environ['TMPDIR'] = str(output)  # Keep subprocess temporary files with the result.
+    if cached is None:
+        for name in ('fastp', 'bams'):
+            (output / name).mkdir()
     reference = output / 'mapping_reference.fa'
     shutil.copyfile(args.reference, reference)
     # Record the exact settings and small scientific inputs, not hashes of all raw reads.
@@ -293,16 +306,22 @@ def main():
     supported = np.zeros(len(sequence), dtype=np.int32)
     with (output / 'commands.log').open('w') as handle:
         cmd = Commands(handle)
-        cmd.run('bwa', 'index', reference)
+        if cached is None:
+            cmd.run('bwa', 'index', reference)
         cmd.run('samtools', 'faidx', reference)
         for row in rows:
-            bam = map_library(cmd, row, reference, target, output, args)
+            sample = row['sample']
+            if cached is None:
+                bam = output / 'bams' / f'{sample}.bam'
+                map_library(cmd, row, reference, {target: bam}, output, args)
+            else:
+                bam = cached[sample]
             covered = depth_mask(cmd, bam, len(sequence), args)
             n = int(np.count_nonzero(covered & accessible))
             breadth = n / int(accessible.sum())
             status = 'eligible' if breadth >= args.min_breadth else 'excluded_low_breadth'
-            qc.append(dict(sample=row['sample'], population=row['population'], bases_at_depth=n,
-                           eligibility_bases=int(accessible.sum()), breadth=breadth, status=status))
+            qc.append({'sample': row['sample'], 'population': row['population'], 'bases_at_depth': n,
+                           'eligibility_bases': int(accessible.sum()), 'breadth': breadth, 'status': status})
             if status == 'eligible':
                 eligible.append((row, bam))
                 supported += covered
@@ -331,7 +350,7 @@ def main():
                 # Do not send an all-N library to IQ-TREE despite passing depth breadth.
                 next(entry for entry in qc if entry['sample'] == row['sample'])['status'] = 'excluded_no_callable_bases'
                 continue
-            eligible_rows.append(dict(sample=row['sample'], population=row['population'], callable_bases=count))
+            eligible_rows.append({'sample': row['sample'], 'population': row['population'], 'callable_bases': count})
             handle.write(f">{row['sample']}\n{bases.decode('ascii')}\n")
             encoded = np.frombuffer(bases, dtype=np.uint8)
             for j, base in enumerate(b'ACGT'):
@@ -340,11 +359,11 @@ def main():
     table(output / 'eligible_samples.tsv', ['sample', 'population', 'callable_bases'], eligible_rows)
     kept = sum(end - start for start, end in blocks)
     states = observed.sum(axis=0)
-    summary = dict(organelle=args.organelle, input_samples=len(rows), depth_eligible_samples=len(eligible),
-                   alignment_samples=len(eligible_rows), alignment_columns=len(sequence),
-                   eligibility_bases=int(accessible.sum()), included_bases=kept,
-                   excluded_bases=len(sequence) - kept, called_columns=int((states > 0).sum()),
-                   variable_columns=int((states > 1).sum()))
+    summary = {'organelle': args.organelle, 'input_samples': len(rows), 'depth_eligible_samples': len(eligible),
+                   'alignment_samples': len(eligible_rows), 'alignment_columns': len(sequence),
+                   'eligibility_bases': int(accessible.sum()), 'included_bases': kept,
+                   'excluded_bases': len(sequence) - kept, 'called_columns': int((states > 0).sum()),
+                   'variable_columns': int((states > 1).sum())}
     (output / 'alignment_summary.json').write_text(json.dumps(summary, indent=2) + '\n')
     print(f'{target}: {len(eligible_rows)}/{len(rows)} callable samples; {kept}/{len(sequence)} reference bases in analysis intervals.')
     if not eligible_rows:

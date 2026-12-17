@@ -20,3 +20,7 @@ __pycache__/
 .pytest_cache/
 .ruff_cache/
 .tools/
+/PC_specifc/
+
+# Keep unpublished cohort results out of the public workflow.
+/new_analysis/results/

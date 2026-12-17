@@ -27,7 +27,7 @@ class Workflow(unittest.TestCase):
     def invoke(self, script, *arguments):
         result = subprocess.run(['bash', ROOT / script, '--alignment', self.alignment, *arguments],
                                 cwd=self.work, env={k: v for k, v in os.environ.items() if k != 'PYTHONPATH'},
-                                text=True, capture_output=True)
+                                text=True, capture_output=True, check=False)
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
 
     def rows(self, path):

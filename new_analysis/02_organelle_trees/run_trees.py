@@ -14,7 +14,6 @@ from pathlib import Path
 
 from Bio import AlignIO, Phylo
 from Bio.Phylo.TreeConstruction import DistanceMatrix, DistanceTreeConstructor
-
 from sample_distances import write_distances
 
 

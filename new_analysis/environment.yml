@@ -23,3 +23,7 @@ dependencies:
   # pairwise-diversity functions for the new implementation to validate.
   - numpy=2.5.5
   - scikit-allel=1.3.13
+  # Plots in Steps 02 and 03: Bio.Phylo draws the trees; Seaborn renders the FST matrices.
+  - pandas=3.1.2
+  - matplotlib-base=3.11.2
+  - seaborn=0.13.2
